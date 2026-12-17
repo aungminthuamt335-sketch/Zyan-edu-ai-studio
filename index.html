@@ -1,34 +1,17 @@
-<!DOCTYPE html>
-<html lang="my">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Education Studio — Photo Ask, Voice &amp; Voice Alert</title>
-  <style>
+<!DOCTYPE html>                                                                              <html lang="my">
+<head>                                                                                         <meta charset="UTF-8" />                                                                     <meta name="viewport" content="width=device-width, initial-scale=1.0" />                     <title>AI Education Studio — All Subjects</title>                                            <style>
     * { box-sizing: border-box; }
     body { font-family: sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; }
     .wrap { max-width: 940px; margin: auto; background: #1e293b; padding: 20px; border-radius: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.35); }
-    .top-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-    h1 { margin: 0 0 4px; font-size: 21px; }
-    .sub { color: #94a3b8; font-size: 13px; margin-bottom: 10px; }
-    .status-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .top-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }                                                     h1 { margin: 0 0 4px; font-size: 21px; }                                                     .sub { color: #94a3b8; font-size: 13px; margin-bottom: 10px; }                               .status-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .lock-pill { padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: bold; border: 1px solid #334155; background: #0f172a; color: #6ee7b7; }
-    .lock-pill.locked { color: #fca5a5; border-color: #991b1b; background: #450a0a; }
-    .proctor-pill { padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: bold; border: 1px solid #1d4ed8; background: #172554; color: #93c5fd; }
-    .proctor-pill.alert { border-color: #ef4444; background: #450a0a; color: #fca5a5; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-    .tab-btn { flex: 1; min-width: 105px; padding: 9px 10px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #cbd5e1; font-size: 13px; font-weight: bold; cursor: pointer; }
+    .lock-pill.locked { color: #fca5a5; border-color: #991b1b; background: #450a0a; }            .proctor-pill { padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: bold; border: 1px solid #1d4ed8; background: #172554; color: #93c5fd; }                            .proctor-pill.alert { border-color: #ef4444; background: #450a0a; color: #fca5a5; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }                     .tab-btn { flex: 1; min-width: 110px; padding: 9px 10px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #cbd5e1; font-size: 13px; font-weight: bold; cursor: pointer; }
     .tab-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
     .panel { display: none; }
-    .panel.active { display: block; }
-    .card { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 14px; margin-bottom: 12px; }
-    label { display: block; font-size: 13px; color: #cbd5e1; margin: 10px 0 5px; }
-    input[type="text"], input[type="password"], input[type="file"], textarea, select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; background: #020617; color: #f8fafc; font-size: 14px; font-family: inherit; }
-    textarea { min-height: 115px; line-height: 1.5; }
+    .panel.active { display: block; }                                                            .card { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 14px; margin-bottom: 12px; }                                                                        label { display: block; font-size: 13px; color: #cbd5e1; margin: 10px 0 5px; }
+    input[type="text"], input[type="password"], input[type="file"], textarea, select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; background: #020617; color: #f8fafc; font-size: 14px; font-family: inherit; }                                       textarea { min-height: 130px; line-height: 1.55; }
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .chip { padding: 5px 10px; border-radius: 999px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; font-size: 12px; cursor: pointer; }
-    .chip.active { background: #059669; border-color: #059669; color: #fff; }
     .btn-green { padding: 10px 15px; border: none; border-radius: 8px; background: #10b981; color: #06281e; font-weight: bold; font-size: 14px; cursor: pointer; }
     .btn-purple { padding: 10px 15px; border: none; border-radius: 8px; background: #8b5cf6; color: #fff; font-weight: bold; font-size: 14px; cursor: pointer; }
     .btn-blue { padding: 10px 15px; border: none; border-radius: 8px; background: #3b82f6; color: #fff; font-weight: bold; font-size: 14px; cursor: pointer; }
@@ -55,9 +38,6 @@
     .review-item { padding: 10px; border-radius: 8px; margin-top: 8px; font-size: 13px; line-height: 1.6; }
     .right { background: #064e3b; color: #d1fae5; }
     .wrong { background: #7f1d1d; color: #fee2e2; }
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
-    th, td { border: 1px solid #334155; padding: 8px; text-align: left; }
-    th { background: #1e293b; }
     @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -66,7 +46,7 @@
     <div class="top-bar">
       <div>
         <h1>AI Education Studio</h1>
-        <div class="sub">Photo Ask • Myanmar/English Voice Ask &amp; Listen • Voice Alert Proctor • Test &amp; Result • Setting</div>
+        <div class="sub">All Subjects Ready • Lesson &amp; Notes • Q &amp; A • Test &amp; Result • Photo &amp; Voice AI • Voice Alert</div>
       </div>
       <div class="status-pills">
         <div id="proctorStatusPill" class="proctor-pill">Proctor: Clean (100%)</div>
@@ -75,9 +55,7 @@
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" data-tab="lesson" onclick="switchTab('lesson')">AI &amp; Text File</button>
-      <button class="tab-btn" data-tab="guide" onclick="switchTab('guide')">Teacher Guide</button>
-      <button class="tab-btn" data-tab="elements" onclick="switchTab('elements')">Elements</button>
+      <button class="tab-btn active" data-tab="lesson" onclick="switchTab('lesson')">Lesson &amp; Notes</button>
       <button class="tab-btn" data-tab="qa" onclick="switchTab('qa')">Q &amp; A</button>
       <button class="tab-btn" data-tab="test" onclick="switchTab('test')">Test &amp; Result</button>
       <button class="tab-btn" data-tab="setting" onclick="switchTab('setting')">Setting</button>
@@ -85,55 +63,34 @@
 
     <div id="panel-lesson" class="panel active">
       <div class="card">
-        <div class="badge">LESSON &amp; TEXT FILE</div>
+        <div class="badge">ANY SUBJECT LESSON &amp; TEXT FILE</div>
         <div class="grid2">
           <div>
-            <label for="lessonTitle">Lesson Title (သင်ခန်းစာခေါင်းစဉ်)</label>
-            <input id="lessonTitle" type="text" value="Area, Density &amp; Basic Science" />
+            <label for="subjectName">Subject (ဘာသာရပ်)</label>
+            <input id="subjectName" type="text" placeholder="ဥပမာ - မြန်မာ၊ အင်္ဂလိပ်၊ သိပ္ပံ၊ သမိုင်း၊ သင်္ချာ..." />
           </div>
           <div>
-            <label for="textFileInput">Upload Text File (.txt / .md)</label>
-            <input id="textFileInput" type="file" accept=".txt,.md,text/plain" onchange="handleFileUpload(event)" />
+            <label for="lessonTitle">Topic / Lesson Title (ခေါင်းစဉ်)</label>
+            <input id="lessonTitle" type="text" placeholder="သင်ခန်းစာ ခေါင်းစဉ် ရိုက်ထည့်ပါ..." />
           </div>
         </div>
-        <label for="lessonText">Lesson Text Content (သင်ခန်းစာစာသား)</label>
-        <textarea id="lessonText">Main Point: Area measures surface space inside a 2D shape, while Density measures mass per unit volume.
-Words: Area, Perimeter, Mass, Volume, Density, Scale.
-Formulae: Area = length * width; Density = mass / volume.
-Maths: Rectangle 8 cm by 5 cm has area 40 sq cm. Object with mass 60 g and volume 12 cm3 has density 5 g/cm3.
-Table: Concept | Symbol / Formula | Example -> Area | A = l * w | 8 * 5 = 40 -> Density | d = m / V | 60 / 12 = 5.
-Pictures: Diagram of a balance scale comparing mass and volume alongside a labeled rectangle.</textarea>
+        <label for="textFileInput">Upload Text File (.txt / .md)</label>
+        <input id="textFileInput" type="file" accept=".txt,.md,text/plain" onchange="handleFileUpload(event)" />
+        <label for="lessonText">Lesson Content / Notes (သင်ခန်းစာ စာသား အပြည့်အစုံ)</label>
+        <textarea id="lessonText" placeholder="ဘယ်ဘာသာရပ်ရဲ့ သင်ခန်းစာစာသားမဆို ဒီနေရာမှာ ထည့်နိုင်ပါတယ်..."></textarea>
         <div class="row">
-          <button id="aiBtn" class="btn-purple" onclick="runAiGenerate()">Generate All with AI</button>
-          <button class="btn-green" onclick="saveManualState()">Save Changes</button>
-          <button class="btn-ghost" onclick="resetAll()">Reset Demo</button>
+          <button class="btn-green" onclick="saveLessonOnly()">Save Lesson</button>
+          <button id="aiQuizBtn" class="btn-purple" onclick="generateQuestionsFromLesson()">Generate Q&amp;A with Gemini AI</button>
+          <button class="btn-ghost" onclick="clearLesson()">Clear</button>
         </div>
-        <div id="aiStatus" class="status-note"></div>
+        <div id="lessonStatus" class="status-note"></div>
       </div>
-    </div>
-
-    <div id="panel-guide" class="panel">
-      <div class="card">
-        <div class="badge">TEACHER GUIDE</div>
-        <h3 id="guideTitle" style="margin:6px 0 10px;"></h3>
-        <label for="guideText">Teacher Guide Notes &amp; Lesson Plan</label>
-        <textarea id="guideText"></textarea>
-        <div class="row"><button class="btn-green" onclick="saveManualState()">Save Teacher Guide</button></div>
-      </div>
-    </div>
-
-    <div id="panel-elements" class="panel">
-      <div class="card">
-        <div class="badge">WORDS • PICTURES • TABLE • MATHS • FORMULAE • MAIN POINT</div>
-        <div id="filterChips" class="chips"></div>
-      </div>
-      <div id="elementsContainer"></div>
     </div>
 
     <div id="panel-qa" class="panel">
       <div class="card">
         <div class="badge">ADD QUESTION &amp; ANSWER</div>
-        <label for="qInput">Question</label>
+        <label for="qInput">Question (မေးခွန်း)</label>
         <input id="qInput" type="text" placeholder="မေးခွန်း ရိုက်ထည့်ပါ..." />
         <div class="grid2">
           <div><label>Option A</label><input id="a0" type="text" placeholder="အဖြေ A" /></div>
@@ -143,12 +100,15 @@ Pictures: Diagram of a balance scale comparing mass and volume alongside a label
         </div>
         <div class="grid2">
           <div>
-            <label for="correctAns">Correct Answer</label>
+            <label for="correctAns">Correct Answer (အဖြေမှန်)</label>
             <select id="correctAns"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
           </div>
-          <div><label for="ansExplain">Explanation (အဖြေရှင်းချက်)</label><input id="ansExplain" type="text" placeholder="အဖြေမှန်ရတဲ့ အကြောင်းရင်း..." /></div>
+          <div><label for="ansExplain">Explanation (ရှင်းလင်းချက်)</label><input id="ansExplain" type="text" placeholder="အဖြေမှန်ရတဲ့ ရှင်းလင်းချက်..." /></div>
         </div>
-        <div class="row"><button class="btn-green" onclick="addCustomQA()">Save Q&amp;A</button></div>
+        <div class="row">
+          <button class="btn-green" onclick="addCustomQA()">Save Q&amp;A</button>
+          <button class="btn-red" onclick="clearAllQA()">Clear All Q&amp;A</button>
+        </div>
       </div>
       <div id="qaListContainer"></div>
     </div>
@@ -156,13 +116,13 @@ Pictures: Diagram of a balance scale comparing mass and volume alongside a label
     <div id="panel-test" class="panel">
       <div class="card">
         <div class="badge warn-badge">PROCTOR AI — CHEATING, P2P &amp; VOICE ALERT</div>
-        <div style="font-size:13px; color:#cbd5e1; line-height:1.55;">စာဖြေစဉ် Tab ပြောင်းခြင်း၊ Copy/Paste ကူးယူခြင်း၊ နှင့် P2P peer signal များကို စောင့်ကြည့်ပြီး သတ်မှတ်ထားသော အသံဖြင့် သတိပေးပါသည်။</div>
+        <div style="font-size:13px; color:#cbd5e1; line-height:1.55;">စာဖြေစဉ် Tab ပြောင်းခြင်း၊ Copy/Paste ကူးယူခြင်း နှင့် P2P peer signal များကို စစ်ဆေးပြီး အသံဖြင့် သတိပေးပါသည်။</div>
         <div class="row">
-          <button class="btn-ghost" onclick="sendP2pPingTest()">Test P2P / Peer Signal</button>
+          <button class="btn-ghost" onclick="sendP2pPingTest()">Test P2P Signal</button>
           <button class="btn-ghost" onclick="testVoiceAlertNow()">Test Voice Alert</button>
-          <button class="btn-ghost" onclick="clearProctorLogs()">Clear Proctor Logs</button>
+          <button class="btn-ghost" onclick="clearProctorLogs()">Clear Logs</button>
         </div>
-        <div id="proctorLiveLog" class="log-list"><div class="log-item info">Proctor AI monitoring active.</div></div>
+        <div id="proctorLiveLog" class="log-list"><div class="log-item info">Proctor AI monitoring ready.</div></div>
       </div>
 
       <div id="testContainer"></div>
@@ -177,108 +137,128 @@ Pictures: Diagram of a balance scale comparing mass and volume alongside a label
 
       <div class="card" style="margin-top:14px;">
         <div class="badge ai-badge">TEACHER AI — PHOTO ASK, MYANMAR/ENGLISH VOICE ASK &amp; LISTEN</div>
-        <div style="font-size:13px; color:#cbd5e1; line-height:1.55;">ဓာတ်ပုံပြပြီး မေးနိုင်သလို၊ မြန်မာအသံ / English အသံဖြင့် မေးမြန်းနိုင်ပြီး အဖြေကိုလည်း အသံဖြင့် နားထောင်နိုင်ပါသည်။</div>
+        <div style="font-size:13px; color:#cbd5e1; line-height:1.55;">သင်ခန်းစာထဲက မေးခွန်းဖြစ်စေ၊ ဓာတ်ပုံဖြစ်စေ၊ မြန်မာ/English အသံနဲ့ဖြစ်စေ လွတ်လွတ်လပ်လပ် မေးမြန်းပြီး အဖြေကို အသံဖြင့် နားထောင်နိုင်ပါသည်။</div>
         <div class="grid2">
-          <div><label for="tutorQSelect">Select Question to Explain (မေးခွန်းရွေးရန်)</label><select id="tutorQSelect"></select></div>
+          <div><label for="tutorQSelect">Select Question (မေးခွန်းရွေးရန်)</label><select id="tutorQSelect"></select></div>
           <div>
-            <label for="voiceLangSelect">Voice Language (မေး/နားထောင် အသံဘာသာစကား)</label>
+            <label for="voiceLangSelect">Voice Language (အသံဘာသာစကား)</label>
             <select id="voiceLangSelect"><option value="my-MM">မြန်မာအသံ (Myanmar my-MM)</option><option value="en-US">English Voice (en-US)</option></select>
           </div>
         </div>
         <div class="grid2">
-          <div><label for="studentFollowupInput">Ask by Text or Voice (စာဖြင့် သို့မဟုတ် အသံဖြင့် မေးရန်)</label><input id="studentFollowupInput" type="text" placeholder="မေးခွန်း ရိုက်ထည့်ပါ သို့မဟုတ် အသံဖြင့် မေးမည် ခလုတ်နှိပ်ပါ..." /></div>
-          <div><label for="photoAskInput">Show Photo / Take Picture (ဓာတ်ပုံရွေးရန် / ဓာတ်ပုံရိုက်ရန်)</label><input id="photoAskInput" type="file" accept="image/*" capture="environment" onchange="handlePhotoSelected(event)" /></div>
+          <div><label for="studentFollowupInput">Ask Anything (မေးခွန်း ရိုက်ထည့်ပါ သို့မဟုတ် အသံဖြင့် မေးပါ)</label><input id="studentFollowupInput" type="text" placeholder="မေးချင်တာ ရိုက်ထည့်ပါ..." /></div>
+          <div><label for="photoAskInput">Photo / Camera (ဓာတ်ပုံရွေးရန် / ရိုက်ရန်)</label><input id="photoAskInput" type="file" accept="image/*" capture="environment" onchange="handlePhotoSelected(event)" /></div>
         </div>
         <img id="photoPreviewImg" class="photo-preview" alt="Selected Photo Preview" />
         <div id="photoStatusNote" class="status-note"></div>
         <div class="row">
           <button id="explainBtn" class="btn-purple" onclick="explainQuestionAsTeacher()">ဆရာလို ရှင်းပြပေးပါ</button>
           <button id="askTutorBtn" class="btn-amber" onclick="askTeacherFollowup()">မေးခွန်း / ဓာတ်ပုံ ဖြေပေးပါ</button>
-          <button id="voiceListenBtn" class="btn-teal" onclick="speakCurrentTutorOutput()">အသံဖြင့် နားထောင်မည်</button>
+          <button id="voiceListenBtn" class="btn-teal" onclick="speakCurrentTutorOutput()">အသဖြင့် နားထောင်မည်</button>
           <button id="stopSpeechBtn" class="btn-ghost" onclick="stopSpeaking()">အသံရပ်မည်</button>
         </div>
         <div class="row" style="margin-top:8px;">
-          <button id="micAskBtn" class="btn-green" onclick="startVoiceQuestion()">အသံဖြင့် မေးမည် (Mic)</button>
+          <button id="micAskBtn" class="btn-green" onclick="startVoiceQuestion()">အသံဖြင့် မေးမည (Mic)</button>
           <span id="micStatusText" class="status-note" style="margin-top:0;"></span>
         </div>
-        <div id="teacherTutorOutput" class="tutor-box">ဆရာ AI အဆင်သင့် ရှိနေပါသည်။ မေးခွန်း၊ ဓာတ်ပုံ သို့မဟုတ် အသံဖြင့် မေးမြန်းပြီး ရှင်းလင်းချက်ကို အသံဖြင့် နားထောင်နိုင်ပါသည်။</div>
+        <div id="teacherTutorOutput" class="tutor-box">ဆရာ AI အဆင်သင့် ရှိနေပါသည်။ မေးခွန်း၊ ဓာတ်ပုံ သို့မဟတ် အသံဖြင့် မေးမြန်းနိုင်ပါသည်။</div>
       </div>
     </div>
 
     <div id="panel-setting" class="panel">
       <div class="card">
-        <div class="badge sec-badge">PASSWORD &amp; ACCESS LOCK</div>
+        <div class="badge sec-badge">PASSWORD LOCK</div>
         <div class="grid2">
-          <div><label for="newPasswordInput">Set / Change Password (စကားဝှက် သတ်မှတ်/ပြောင်းရန်)</label><input id="newPasswordInput" type="password" placeholder="Password အသစ် ရိုက်ထည့်ပါ..." /></div>
-          <div><label for="confirmPasswordInput">Confirm Password (စကားဝှက် အတည်ပြုရန်)</label><input id="confirmPasswordInput" type="password" placeholder="Password ထပ်မံ ရိုက်ထည့်ပါ..." /></div>
+          <div><label for="newPasswordInput">New Password</label><input id="newPasswordInput" type="password" placeholder="Password အသစ်..." /></div>
+          <div><label for="confirmPasswordInput">Confirm Password</label><input id="confirmPasswordInput" type="password" placeholder="Password ထပ်ရိုက်ပါ..." /></div>
         </div>
         <div class="row">
           <button class="btn-green" onclick="setPassword()">Save Password</button>
-          <button class="btn-blue" onclick="lockAppNow()">Lock Studio</button>
+          <button class="btn-blue" onclick="lockAppNow()">Lock Now</button>
           <button class="btn-red" onclick="removePassword()">Remove Password</button>
         </div>
         <div style="margin-top:14px; border-top:1px solid #334155; padding-top:12px;">
-          <label for="unlockPasswordInput">Unlock Password (စကားဝှက်ဖြင့် ပြန်ဖွင့်ရန်)</label>
+          <label for="unlockPasswordInput">Unlock Password</label>
           <div class="row" style="margin-top:6px;">
-            <input id="unlockPasswordInput" type="password" placeholder="လက်ရှိ Password ရိုက်ထည့်ပါ..." style="flex:1; min-width:200px;" />
+            <input id="unlockPasswordInput" type="password" placeholder="Password ရိုက်ထည့်ပါ..." style="flex:1; min-width:200px;" />
             <button class="btn-green" onclick="unlockApp()">Unlock</button>
           </div>
         </div>
         <div id="securityStatus" class="status-note"></div>
       </div>
+
       <div class="card">
-        <div class="badge ai-badge">AI ENGINE, VOICE ALERT &amp; PROCTOR SETTING</div>
+        <div class="badge ai-badge">GEMINI AI &amp; VOICE ALERT SETTING</div>
         <div class="grid2">
-          <div><label for="aiMode">AI Engine Mode</label><select id="aiMode" onchange="saveAiConfig()"><option value="smart">Smart Local AI (No Key Needed)</option><option value="gemini">Gemini API (Live AI + Vision)</option></select></div>
-          <div><label for="geminiKey">Gemini API Key (Optional)</label><input id="geminiKey" type="password" placeholder="AIza..." onchange="saveAiConfig()" /></div>
+          <div><label for="aiMode">AI Mode</label><select id="aiMode" onchange="saveAiConfig()"><option value="gemini">Gemini API (Recommended for Any Subject)</option><option value="basic">Lesson Text Matcher (No Key)</option></select></div>
+          <div><label for="geminiKey">Gemini API Key</label><input id="geminiKey" type="password" placeholder="AIza..." onchange="saveAiConfig()" /></div>
         </div>
         <div class="grid2">
-          <div><label for="proctorEnabledSelect">Cheating &amp; P2P Monitoring</label><select id="proctorEnabledSelect" onchange="saveAiConfig()"><option value="true">Enabled (စောင့်ကြည့်မည်)</option><option value="false">Disabled (ပိတ်ထားမည်)</option></select></div>
-          <div><label for="voiceAlertEnabledSelect">Voice Alert on Cheating / P2P</label><select id="voiceAlertEnabledSelect" onchange="saveAiConfig()"><option value="true">Enabled (အသံဖြင့် သတိပေးမည်)</option><option value="false">Disabled (အသံမပေးပါ)</option></select></div>
+          <div><label for="proctorEnabledSelect">Cheating &amp; P2P Monitoring</label><select id="proctorEnabledSelect" onchange="saveAiConfig()"><option value="true">Enabled</option><option value="false">Disabled</option></select></div>
+          <div><label for="voiceAlertEnabledSelect">Voice Alert</label><select id="voiceAlertEnabledSelect" onchange="saveAiConfig()"><option value="true">Enabled</option><option value="false">Disabled</option></select></div>
         </div>
         <div class="grid2">
-          <div><label for="alertVoiceLangSelect">Alert Voice Language</label><select id="alertVoiceLangSelect" onchange="saveAiConfig()"><option value="my-MM">မြန်မာအသံ (Myanmar Alert)</option><option value="en-US">English Voice (English Alert)</option></select></div>
-          <div><label for="p2pRoomInput">P2P / Session Channel ID</label><input id="p2pRoomInput" type="text" value="edu-exam-room-1" onchange="saveAiConfig()" /></div>
+          <div><label for="alertVoiceLangSelect">Alert Voice Language</label><select id="alertVoiceLangSelect" onchange="saveAiConfig()"><option value="my-MM">မြန်မာအသံ (my-MM)</option><option value="en-US">English Voice (en-US)</option></select></div>
+          <div><label for="p2pRoomInput">P2P Room ID</label><input id="p2pRoomInput" type="text" value="edu-exam-room-1" onchange="saveAiConfig()" /></div>
         </div>
       </div>
     </div>
   </div>
+
   <script>
-    const STORAGE_KEY = 'ai_edu_studio_v4';
-    const TYPES = ['All', 'Main Point', 'Words', 'Pictures', 'Table', 'Maths', 'Formulae'];
-    const PROTECTED_TABS = ['lesson', 'guide', 'elements', 'qa'];
+    const STORAGE_KEY = 'ai_edu_studio_all_subjects_v1';
+    const PROTECTED_TABS = ['lesson', 'qa'];
     const SESSION_ID = 'client-' + Math.random().toString(36).slice(2, 8);
-    let selectedType = 'All', bcChannel = null, attachedPhoto = null, lastAlertSpokenAt = 0;
+    let bcChannel = null, attachedPhoto = null, lastAlertSpokenAt = 0;
+
     const defaultData = {
-      aiMode: 'smart', geminiKey: '', passwordHash: '', isLocked: false, proctorEnabled: true, voiceAlertEnabled: true, alertVoiceLang: 'my-MM', p2pRoom: 'edu-exam-room-1',
-      title: 'Area, Density & Basic Science', rawText: document.getElementById('lessonText').value,
-      teacherGuide: '1. Objectives: Help learners understand key terms, formulas, and practical calculations.\n2. Presentation: Review Main Point, Words, and visual Pictures/Table.\n3. Guided Practice: Solve Maths and Formulae step by step with students.\n4. Assessment: Administer the Test tab and discuss the Result.',
-      elements: [],
-      qa: [
-        { q: 'What does Density measure?', options: ['Mass per unit volume', 'Length times width', 'Speed over time', 'Total weight only'], answer: 0, explain: 'Density is mass divided by volume.' },
-        { q: 'If length = 8 cm and width = 5 cm, what is the area?', options: ['13 sq cm', '26 sq cm', '40 sq cm', '45 sq cm'], answer: 2, explain: 'Area = 8 × 5 = 40 sq cm.' }
-      ],
+      aiMode: 'gemini',
+      geminiKey: '',
+      passwordHash: '',
+      isLocked: false,
+      proctorEnabled: true,
+      voiceAlertEnabled: true,
+      alertVoiceLang: 'my-MM',
+      p2pRoom: 'edu-exam-room-1',
+      subject: '',
+      title: '',
+      rawText: '',
+      qa: [],
       proctorEvents: []
     };
-    function simpleHash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); }
-    function loadData() { try { const raw = JSON.parse(localStorage.getItem(STORAGE_KEY)); if (raw && raw.title) return { ...defaultData, ...raw }; } catch (_) {} return { ...defaultData }; }
+
+    function simpleHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return (h >>> 0).toString(16);
+    }
+    function loadData() {
+      try { const raw = JSON.parse(localStorage.getItem(STORAGE_KEY)); if (raw && typeof raw === 'object') return { ...defaultData, ...raw }; } catch (_) {}
+      return { ...defaultData };
+    }
     let appData = loadData();
-    if (!appData.elements || !appData.elements.length) appData.elements = smartParseElements(appData.rawText);
     function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); }
     function hasPassword() { return Boolean(appData.passwordHash); }
     function isCurrentlyLocked() { return hasPassword() && Boolean(appData.isLocked); }
     function setSecStatus(msg) { document.getElementById('securityStatus').textContent = msg; }
+    function setLessonStatus(msg) { document.getElementById('lessonStatus').textContent = msg; }
+
     function updateLockBadge() {
       const pill = document.getElementById('lockStatusPill');
-      if (!hasPassword()) { pill.textContent = 'No Password'; pill.className = 'lock-pill'; setSecStatus('လက်ရှိ Password မသတ်မှတ်ရသေးပါ။'); }
-      else if (isCurrentlyLocked()) { pill.textContent = 'Locked'; pill.className = 'lock-pill locked'; setSecStatus('Studio ကို Lock ချထားပါသည်။ ပြင်ဆင်ရန် Unlock Password ရိုက်ထည့်ပါ။'); }
-      else { pill.textContent = 'Unlocked'; pill.className = 'lock-pill'; setSecStatus('Password သတ်မှတ်ပြီး Unlocked အခြေအနေ ဖြစ်ပါသည်။'); }
+      if (!hasPassword()) { pill.textContent = 'No Password'; pill.className = 'lock-pill'; setSecStatus('Password မသတ်မှတ်ရသေးပါ။'); }
+      else if (isCurrentlyLocked()) { pill.textContent = 'Locked'; pill.className = 'lock-pill locked'; setSecStatus('Lock ချထားပါသည်။ Unlock Password ရိုက်ထည့်ပါ။'); }
+      else { pill.textContent = 'Unlocked'; pill.className = 'lock-pill'; setSecStatus('Password သတ်မှတ်ပြီး Unlocked ဖြစ်ပါသည်။'); }
     }
-    function requireUnlocked() { if (!isCurrentlyLocked()) return true; switchTab('setting'); alert('Lock ချထားပါသည်။ Setting tab ထဲတွင် Password ရိုက်ထည့်ပြီး Unlock လုပ်ပါ။'); return false; }
+    function requireUnlocked() {
+      if (!isCurrentlyLocked()) return true;
+      switchTab('setting');
+      alert('Lock ချထားပါသည်။ Setting tab ထဲတွင် Unlock လုပ်ပါ။');
+      return false;
+    }
     function setPassword() {
       const p1 = document.getElementById('newPasswordInput').value, p2 = document.getElementById('confirmPasswordInput').value;
       if (!p1 || p1.length < 4) return alert('Password ကို အနည်းဆုံး ၄ လုံး ရိုက်ထည့်ပါ။');
-      if (p1 !== p2) return alert('Password နှစ်ခု တူညီမှု မရှိပါ။');
+      if (p1 !== p2) return alert('Password နှစ်ခု မတူညီပါ။');
       appData.passwordHash = simpleHash(p1); appData.isLocked = true; persist();
       document.getElementById('newPasswordInput').value = ''; document.getElementById('confirmPasswordInput').value = '';
       updateLockBadge(); switchTab('test'); alert('Password သတ်မှတ်ပြီး Lock ချပြီးပါပြီ။');
@@ -287,36 +267,266 @@ Pictures: Diagram of a balance scale comparing mass and volume alongside a label
     function unlockApp() {
       const inputPass = document.getElementById('unlockPasswordInput').value;
       if (!hasPassword()) { appData.isLocked = false; persist(); updateLockBadge(); return; }
-      if (simpleHash(inputPass) !== appData.passwordHash) return alert('Password မှားယွင်းနေပါသည်။');
+      if (simpleHash(inputPass) !== appData.passwordHash) return alert('Password မှားယွင်းနေပါသည။');
       appData.isLocked = false; persist(); document.getElementById('unlockPasswordInput').value = ''; updateLockBadge(); alert('Unlock အောင်မြင်ပါပြီ။');
     }
     function removePassword() {
-      if (!hasPassword()) return alert('Password သတ်မှတ်ထားခြင်း မရှိပါ။');
-      if (isCurrentlyLocked()) { const currentPass = document.getElementById('unlockPasswordInput').value; if (simpleHash(currentPass) !== appData.passwordHash) return alert('Unlock Password အကွက်ထဲတွင် လက်ရှိ Password ရိုက်ထည့်ပါ။'); }
+      if (!hasPassword()) return alert('Password မရှိပါ။');
+      if (isCurrentlyLocked()) {
+        const currentPass = document.getElementById('unlockPasswordInput').value;
+        if (simpleHash(currentPass) !== appData.passwordHash) return alert('Unlock Password အကွက်ထဲတွင် လက်ရှိ Password ရိုက်ထည့်ပါ။');
+      }
       appData.passwordHash = ''; appData.isLocked = false; persist(); document.getElementById('unlockPasswordInput').value = ''; updateLockBadge(); alert('Password ဖယ်ရှားပြီးပါပြီ။');
     }
+
     function saveAiConfig() {
       if (!requireUnlocked()) return;
-      appData.aiMode = document.getElementById('aiMode').value; appData.geminiKey = document.getElementById('geminiKey').value.trim();
+      appData.aiMode = document.getElementById('aiMode').value;
+      appData.geminiKey = document.getElementById('geminiKey').value.trim();
       appData.proctorEnabled = document.getElementById('proctorEnabledSelect').value === 'true';
       appData.voiceAlertEnabled = document.getElementById('voiceAlertEnabledSelect').value === 'true';
       appData.alertVoiceLang = document.getElementById('alertVoiceLangSelect').value || 'my-MM';
       appData.p2pRoom = document.getElementById('p2pRoomInput').value.trim() || 'edu-exam-room-1';
       persist(); setupP2pChannel(); renderProctorLogs();
     }
+
+    function saveLessonOnly() {
+      if (!requireUnlocked()) return;
+      appData.subject = document.getElementById('subjectName').value.trim();
+      appData.title = document.getElementById('lessonTitle').value.trim();
+      appData.rawText = document.getElementById('lessonText').value;
+      persist();
+      setLessonStatus('သင်ခန်းစာ သိမ်းဆည်းပြီးပါပြီ။');
+    }
+    function clearLesson() {
+      if (!requireUnlocked()) return;
+      appData.subject = ''; appData.title = ''; appData.rawText = '';
+      persist(); renderAll(); setLessonStatus('ရှင်းလင်းပြီးပါပြီ။');
+    }
+    function handleFileUpload(e) {
+      if (!requireUnlocked()) { e.target.value = ''; return; }
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        document.getElementById('lessonTitle').value = f.name.replace(/\.(txt|md)$/i, '');
+        document.getElementById('lessonText').value = r.result;
+        saveLessonOnly();
+        setLessonStatus(`"${f.name}" ဖိုင်မှ သင်ခန်းစာ သိမ်းဆည်းပြီးပါပြီ။`);
+      };
+      r.readAsText(f);
+    }
+
+    async function callGemini(promptText, apiKey, photoObj = null) {
+      const parts = [{ text: promptText }];
+      if (photoObj && photoObj.base64) {
+        parts.push({ inlineData: { mimeType: photoObj.mimeType || 'image/jpeg', data: photoObj.base64 } });
+      }
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts }] })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || 'Gemini API error');
+      return data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    }
+
+    async function generateQuestionsFromLesson() {
+      if (!requireUnlocked()) return;
+      saveLessonOnly();
+      const text = appData.rawText.trim();
+      if (!text) return setLessonStatus('သင်ခန်းစာစာသား အရင်ရိုက်ထည့်ပါ။');
+      if (!appData.geminiKey) return setLessonStatus('မေးခွန်း အလိုအလျောက် ထုတ်ရန် Setting tab ထဲတွင် Gemini API Key ထည့်ပါ (သို့မဟုတ် Q & A tab တွင် ကိုယ်တိုင် ရိုက်ထည့်နိုင်ပါသည်)။');
+      const btn = document.getElementById('aiQuizBtn');
+      btn.disabled = true; setLessonStatus('သင်ခန်းစာအလိုက် မေးခွန်းနဲ့ အဖြေ ထုတ်နေပါသည်...');
+      try {
+        const prompt = `Create 5 clear multiple-choice questions strictly based on the lesson below. Return ONLY valid JSON array with no markdown: [{"q":"...","options":["A","B","C","D"],"answer":0,"explain":"..."}]\nSubject: ${appData.subject || 'General'}\nTopic: ${appData.title || 'Lesson'}\nContent:\n${text.slice(0, 4000)}`;
+        const raw = await callGemini(prompt, appData.geminiKey, null);
+        const cleaned = raw.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+        const parsed = JSON.parse(cleaned);
+        if (!Array.isArray(parsed) || !parsed.length) throw new Error('Invalid AI format');
+        appData.qa = parsed.map(item => ({
+          q: String(item.q || ''),
+          options: Array.isArray(item.options) && item.options.length === 4 ? item.options.map(String) : ['A', 'B', 'C', 'D'],
+          answer: Number.isInteger(item.answer) && item.answer >= 0 && item.answer <= 3 ? item.answer : 0,
+          explain: String(item.explain || '')
+        }));
+        persist(); renderQA(); renderTest(); renderTutorQuestionSelect();
+        setLessonStatus(`မေးခွန်း ${appData.qa.length} ခု ထုတ်ပြီးပါပြီ။`);
+      } catch (err) {
+        setLessonStatus(`မေးခွန်းထုတ်ရာတွင် အဆင်မပြေပါ (${err.message})။ Q & A tab တွင် ကိုယ်တိုင် ထည့်နိုင်ပါသည်။`);
+      } finally { btn.disabled = false; }
+    }
+
+    function addCustomQA() {
+      if (!requireUnlocked()) return;
+      const q = document.getElementById('qInput').value.trim();
+      const options = ['a0', 'a1', 'a2', 'a3'].map(id => document.getElementById(id).value.trim());
+      const answer = Number(document.getElementById('correctAns').value);
+      const explain = document.getElementById('ansExplain').value.trim();
+      if (!q || options.some(o => !o)) return alert('မေးခွန်း နှင့် Option A–D အားလုံး ဖြည့်ပါ။');
+      appData.qa.push({ q, options, answer, explain });
+      persist();
+      document.getElementById('qInput').value = '';
+      ['a0', 'a1', 'a2', 'a3', 'ansExplain'].forEach(id => document.getElementById(id).value = '');
+      renderQA(); renderTest(); renderTutorQuestionSelect();
+      alert('Q&A သိမ်းဆည်းပြီးပါပြီ။');
+    }
+    function clearAllQA() {
+      if (!requireUnlocked()) return;
+      appData.qa = []; persist(); renderQA(); renderTest(); renderTutorQuestionSelect();
+    }
+
+    function renderQA() {
+      const box = document.getElementById('qaListContainer');
+      if (!appData.qa.length) {
+        box.innerHTML = '<div class="card">မေးခွန်း မရှိသေးပါ။ အပေါ်တွင် မေးခွန်းနဲ့ အဖြေမှန် ထည့်သွင်းနိုင်ပါသည်။</div>';
+        return;
+      }
+      box.innerHTML = appData.qa.map((item, idx) => `
+        <div class="card">
+          <div class="badge">Q${idx + 1} • ANSWER: ${String.fromCharCode(65 + item.answer)}</div>
+          <div style="font-weight:bold; margin-bottom:4px;">${item.q}</div>
+          <div style="font-size:13px; color:#cbd5e1;">${item.options.map((o, i) => `${String.fromCharCode(65 + i)}. ${o}`).join(' | ')}</div>
+          ${item.explain ? `<div style="font-size:12px; color:#93c5fd; margin-top:6px;">ရှင်းလငးချက်: ${item.explain}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function renderTest() {
+      const box = document.getElementById('testContainer');
+      if (!appData.qa.length) {
+        box.innerHTML = '<div class="card">စာမေးပွဲ မေးခွန်း မရှိသေးပါ။ Q & A tab တွင် မေးခွန်း ထည့်ပါ။</div>';
+        return;
+      }
+      box.innerHTML = appData.qa.map((item, idx) => `
+        <div class="card">
+          <div style="font-weight:bold; margin-bottom:8px;">${idx + 1}. ${item.q}</div>
+          ${item.options.map((opt, oIdx) => `<label class="opt"><input type="radio" name="q_item_${idx}" value="${oIdx}" />${String.fromCharCode(65 + oIdx)}. ${opt}</label>`).join('')}
+        </div>
+      `).join('');
+    }
+
+    function submitTestResult() {
+      if (!appData.qa.length) return alert('မေးခွန်း မရှိသေးပါ။');
+      let score = 0;
+      const html = appData.qa.map((item, idx) => {
+        const picked = document.querySelector(`input[name="q_item_${idx}"]:checked`);
+        const userAns = picked ? Number(picked.value) : -1;
+        const ok = userAns === item.answer;
+        if (ok) score++;
+        return `<div class="review-item ${ok ? 'right' : 'wrong'}">
+          <div><strong>${idx + 1}. ${item.q}</strong></div>
+          <div>သင့်အဖြေ: ${userAns >= 0 ? `${String.fromCharCode(65 + userAns)}. ${item.options[userAns]}` : 'မဖြေရသေးပါ'}</div>
+          ${!ok ? `<div>အဖြေမှန်: ${String.fromCharCode(65 + item.answer)}. ${item.options[item.answer]}</div>` : ''}
+          ${item.explain ? `<div style="margin-top:4px;">ရှင်းလင်းချက်: ${item.explain}</div>` : ''}
+        </div>`;
+      }).join('');
+      const total = appData.qa.length;
+      const pct = Math.round((score / total) * 100);
+      document.getElementById('resultScore').textContent = `Result: ${score} / ${total} (${pct}%)`;
+      document.getElementById('resultFeedback').textContent = pct >= 80 ? 'အလွန်ကောင်းမွန်ပါသည်။' : pct >= 50 ? 'အောင်မြင်ပါသည်။' : 'ပြန်လည်လေ့လာပါ။';
+      document.getElementById('integritySummary').innerHTML = `<strong>Proctor Integrity Score:</strong> ${getIntegrityScore()}%`;
+      document.getElementById('resultBreakdown').innerHTML = html;
+      document.getElementById('resultPanel').style.display = 'block';
+    }
+
+    function renderTutorQuestionSelect() {
+      const sel = document.getElementById('tutorQSelect');
+      sel.innerHTML = appData.qa.length
+        ? appData.qa.map((item, i) => `<option value="${i}">Q${i + 1}: ${item.q}</option>`).join('')
+        : '<option value="">(မေးခွန်းမရွေးဘဲ သီးခြားမေးနိုင်ပါသည်)</option>';
+    }
+
+    async function explainQuestionAsTeacher() {
+      const idx = Number(document.getElementById('tutorQSelect').value);
+      const item = appData.qa[idx];
+      if (!item) return alert('မေးခွန်း တစ်ခု ရွေးချယ်ပါ။');
+      const outEl = document.getElementById('teacherTutorOutput');
+      const btn = document.getElementById('explainBtn');
+      btn.disabled = true; outEl.textContent = 'ဆရာ AI ရှင်းပြနေပါသည်...';
+      try {
+        if (appData.aiMode === 'gemini' && appData.geminiKey) {
+          const prompt = `Explain this question clearly like a helpful teacher in Burmese:\nSubject: ${appData.subject || 'General'}\nLesson context: ${appData.rawText.slice(0, 1500)}\nQuestion: ${item.q}\nCorrect Answer: ${item.options[item.answer]}\nExplanation: ${item.explain || ''}`;
+          outEl.textContent = await callGemini(prompt, appData.geminiKey, attachedPhoto);
+        } else {
+          outEl.textContent = `မေးခွန်း: ${item.q}\nအဖြေမှန်: (${String.fromCharCode(65 + item.answer)}) ${item.options[item.answer]}\nရှင်းလင်းချက်: ${item.explain || 'သင်ခန်းစာအချက်အလက်အရ မှန်ကန်သော အဖြေဖြစ်ပါသည်။'}`;
+        }
+      } catch (err) {
+        outEl.textContent = `အဖြေမှန်: (${String.fromCharCode(65 + item.answer)}) ${item.options[item.answer]}\nရှင်းလင်းချက်: ${item.explain || ''}`;
+      } finally { btn.disabled = false; }
+    }
+
+    async function askTeacherFollowup() {
+      const question = document.getElementById('studentFollowupInput').value.trim();
+      if (!question && !attachedPhoto) return alert('မေးခွန်း ရိုက်ထည့်ပါ သို့မဟုတ် ဓာတ်ပုံ ရွေးချယ်ပါ။');
+      const outEl = document.getElementById('teacherTutorOutput');
+      const btn = document.getElementById('askTutorBtn');
+      btn.disabled = true; outEl.textContent = 'ဆရာ AI ဖြေကြားနေပါသည်...';
+      try {
+        if (appData.aiMode === 'gemini' && appData.geminiKey) {
+          const prompt = `Answer accurately as a teacher in Burmese (include English terms when helpful):\nSubject: ${appData.subject || 'General'}\nTopic: ${appData.title || 'Lesson'}\nLesson Text: ${appData.rawText.slice(0, 2000)}\nUser Question: ${question || 'Please explain this image.'}`;
+          outEl.textContent = await callGemini(prompt, appData.geminiKey, attachedPhoto);
+        } else {
+          const matchLine = (appData.rawText || '').split(/\r?\n/).find(l => question && l.toLowerCase().includes(question.toLowerCase().slice(0, 12)));
+          outEl.textContent = matchLine
+            ? `သင်ခန်းစာထဲမှ တွေ့ရှိချက်:\n${matchLine}`
+            : 'Gemini API Key ထည့်သွင်းထားပါက ဘာသာစုံ မေးခွန်းနဲ့ ဓာတ်ပုံများကို ပိုမိုတိကျစွာ ဖြေကြားပေးနိုင်ပါသည်။';
+        }
+      } catch (err) {
+        outEl.textContent = `အမှားအယွင်း ရှိခဲ့ပါသည်: ${err.message}`;
+      } finally { btn.disabled = false; }
+    }
+
     function stopSpeaking() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
     function speakText(text, langCode = 'my-MM', force = false) {
       if (!('speechSynthesis' in window) || !text) return;
       if (!force && !appData.voiceAlertEnabled) return;
       try {
         window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text); utter.lang = langCode;
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = langCode;
         const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
         const matched = voices.find(v => (v.lang || '').toLowerCase().startsWith(langCode.split('-')[0].toLowerCase()));
         if (matched) utter.voice = matched;
         window.speechSynthesis.speak(utter);
       } catch (_) {}
     }
+    function speakCurrentTutorOutput() {
+      speakText((document.getElementById('teacherTutorOutput').textContent || '').slice(0, 1200), document.getElementById('voiceLangSelect').value || 'my-MM', true);
+    }
+    function startVoiceQuestion() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const statusEl = document.getElementById('micStatusText');
+      if (!SpeechRec) return (statusEl.textContent = 'ဤ browser တွင် အသံဖမ်းစနစ် မပါဝင်ပါ။');
+      const lang = document.getElementById('voiceLangSelect').value || 'my-MM';
+      const rec = new SpeechRec();
+      rec.lang = lang; rec.interimResults = false; rec.maxAlternatives = 1;
+      statusEl.textContent = lang.startsWith('my') ? 'မြန်မာအသံဖြင့် နားထောင်နေပါသည်...' : 'Listening in English...';
+      rec.onresult = (e) => {
+        const t = e.results?.[0]?.[0]?.transcript || '';
+        document.getElementById('studentFollowupInput').value = t;
+        statusEl.textContent = `ကြားသိရသော အသံ: "${t}"`;
+        if (t.trim()) askTeacherFollowup();
+      };
+      rec.onerror = (e) => { statusEl.textContent = `အသံဖမ်းမရပါ (${e.error || 'error'})။`; };
+      rec.start();
+    }
+
+    function handlePhotoSelected(event) {
+      const file = event.target.files[0];
+      const imgEl = document.getElementById('photoPreviewImg');
+      const noteEl = document.getElementById('photoStatusNote');
+      if (!file) { attachedPhoto = null; imgEl.style.display = 'none'; noteEl.textContent = ''; return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        attachedPhoto = { name: file.name, mimeType: file.type || 'image/jpeg', base64: String(reader.result).split(',')[1] || '' };
+        imgEl.src = reader.result; imgEl.style.display = 'block';
+        noteEl.textContent = `ဓာတ်ပုံ "${file.name}" ရွေးချယ်ပြီးပါပြီ။`;
+      };
+      reader.readAsDataURL(file);
+    }
+
     function triggerVoiceAlert(category) {
       if (!appData.voiceAlertEnabled || !appData.proctorEnabled) return;
       const now = Date.now(); if (now - lastAlertSpokenAt < 2500) return; lastAlertSpokenAt = now;
@@ -324,28 +534,6 @@ Pictures: Diagram of a balance scale comparing mass and volume alongside a label
       speakText(lang.startsWith('en') ? `Warning! Exam alert detected: ${category}.` : `သတိပေးချက်! စာဖြေစဉ် ${category} လှုပ်ရှားမှုကို စစ်ဆေးတွေ့ရှိပါသည်။`, lang, true);
     }
     function testVoiceAlertNow() { triggerVoiceAlert('Test Voice Alert'); }
-    function speakCurrentTutorOutput() { speakText((document.getElementById('teacherTutorOutput').textContent || '').slice(0, 1200), document.getElementById('voiceLangSelect').value || 'my-MM', true); }
-    function startVoiceQuestion() {
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition, statusEl = document.getElementById('micStatusText');
-      if (!SpeechRec) { statusEl.textContent = 'ဤ browser တွင် အသံဖမ်းစနစ် မပါဝင်ပါ။'; return; }
-      const lang = document.getElementById('voiceLangSelect').value || 'my-MM', rec = new SpeechRec();
-      rec.lang = lang; rec.interimResults = false; rec.maxAlternatives = 1;
-      statusEl.textContent = lang.startsWith('my') ? 'မြန်မာအသံဖြင့် နားထောင်နေပါသည်...' : 'Listening in English...';
-      rec.onresult = (e) => { const t = e.results?.[0]?.[0]?.transcript || ''; document.getElementById('studentFollowupInput').value = t; statusEl.textContent = `ကြားသိရသော အသံ: "${t}"`; if (t.trim()) askTeacherFollowup(); };
-      rec.onerror = (e) => { statusEl.textContent = `အသံဖမ်းမရပါ (${e.error || 'error'})။`; };
-      rec.start();
-    }
-    function handlePhotoSelected(event) {
-      const file = event.target.files[0], imgEl = document.getElementById('photoPreviewImg'), noteEl = document.getElementById('photoStatusNote');
-      if (!file) { attachedPhoto = null; imgEl.style.display = 'none'; noteEl.textContent = ''; return; }
-      const reader = new FileReader();
-      reader.onload = () => {
-        attachedPhoto = { name: file.name, mimeType: file.type || 'image/jpeg', base64: String(reader.result).split(',')[1] || '', dataUrl: reader.result };
-        imgEl.src = reader.result; imgEl.style.display = 'block';
-        noteEl.textContent = `ဓာတ်ပုံ "${file.name}" ရွေးချယ်ပြီးပါပြီ။`;
-      };
-      reader.readAsDataURL(file);
-    }
     function recordProctorEvent(category, detail, isAlert = true, penalty = 10) {
       if (!appData.proctorEnabled) return;
       appData.proctorEvents = [...(appData.proctorEvents || []), { time: new Date().toLocaleTimeString(), category, detail, isAlert, penalty: isAlert ? penalty : 0 }].slice(-50);
@@ -365,129 +553,31 @@ Pictures: Diagram of a balance scale comparing mass and volume alongside a label
       try { if (bcChannel) bcChannel.close(); if ('BroadcastChannel' in window) { bcChannel = new BroadcastChannel(appData.p2pRoom || 'edu-exam-room-1'); bcChannel.onmessage = (m) => { const p = m.data || {}; if (p.sender !== SESSION_ID) recordProctorEvent('P2P / Peer Sync', `Peer (${p.sender || 'unknown'}) sent "${p.type || 'message'}"`, true, 15); }; } } catch (_) {}
     }
     function sendP2pPingTest() { if (bcChannel) bcChannel.postMessage({ sender: SESSION_ID, type: 'peer_answer_check', ts: Date.now() }); recordProctorEvent('P2P Signal Test', `Broadcast signal sent on channel "${appData.p2pRoom}"`, false, 0); }
+
     document.addEventListener('visibilitychange', () => { if (document.hidden && document.getElementById('panel-test').classList.contains('active')) recordProctorEvent('Tab / App Switch', 'User left the test screen', true, 15); });
     window.addEventListener('blur', () => { if (document.getElementById('panel-test').classList.contains('active')) recordProctorEvent('Window Blur', 'Test window lost focus', true, 10); });
     document.addEventListener('copy', () => { if (document.getElementById('panel-test').classList.contains('active')) recordProctorEvent('Copy Attempt', 'Copied text during test', true, 10); });
     document.addEventListener('paste', () => { if (document.getElementById('panel-test').classList.contains('active')) recordProctorEvent('Paste Attempt', 'Pasted external text during test', true, 15); });
     document.addEventListener('contextmenu', () => { if (document.getElementById('panel-test').classList.contains('active')) recordProctorEvent('Context Menu', 'Context menu opened during test', true, 5); });
-    function saveManualState() { if (!requireUnlocked()) return; appData.title = document.getElementById('lessonTitle').value.trim() || 'Untitled Lesson'; appData.rawText = document.getElementById('lessonText').value; appData.teacherGuide = document.getElementById('guideText').value; if (!appData.elements.length) appData.elements = smartParseElements(appData.rawText); persist(); renderAll(); setStatus('သိမ်းဆည်းပြီးပါပြီ။'); }
-    function resetAll() { if (!requireUnlocked()) return; const keepPass = appData.passwordHash; localStorage.removeItem(STORAGE_KEY); appData = { ...defaultData, passwordHash: keepPass, isLocked: false, elements: smartParseElements(defaultData.rawText) }; persist(); renderAll(); setStatus('ပြန်လည်သတ်မှတ်ပြီးပါပြီ။'); }
-    function setStatus(msg) { document.getElementById('aiStatus').textContent = msg; }
-    function handleFileUpload(e) {
-      if (!requireUnlocked()) { e.target.value = ''; return; }
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader(); r.onload = () => { document.getElementById('lessonTitle').value = f.name.replace(/\.(txt|md)$/i, ''); document.getElementById('lessonText').value = r.result; appData.title = document.getElementById('lessonTitle').value; appData.rawText = r.result; persist(); setStatus(`"${f.name}" ဖတ်ယူပြီးပါပြီ။`); }; r.readAsText(f);
-    }
-    function smartParseElements(text) {
-      return text.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(line => {
-        const l = line.toLowerCase();
-        if (l.startsWith('main point:') || l.startsWith('main points:')) return { type: 'Main Point', content: line.replace(/^main points?:\s*/i, '') };
-        if (l.startsWith('words:') || l.startsWith('vocabulary:')) return { type: 'Words', content: line.replace(/^(words|vocabulary):\s*/i, '') };
-        if (l.startsWith('pictures:') || l.startsWith('picture:') || l.startsWith('diagram:')) return { type: 'Pictures', content: line.replace(/^(pictures?|diagram):\s*/i, '') };
-        if (l.startsWith('table:')) return { type: 'Table', content: line.replace(/^table:\s*/i, '') };
-        if (l.startsWith('formulae:') || l.startsWith('formula:') || l.startsWith('formulas:')) return { type: 'Formulae', content: line.replace(/^(formulae|formulas?):\s*/i, '') };
-        if (l.startsWith('maths:') || l.startsWith('math:') || (/[=+\-*/]/.test(line) && /\d/.test(line))) return { type: 'Maths', content: line.replace(/^maths?:\s*/i, '') };
-        return { type: 'Main Point', content: line };
-      });
-    }
-    function smartGenerateAll(title, text) {
-      const elements = smartParseElements(text);
-      const guide = `Lesson: ${title}\n1. Objective: Master key ideas and formulas.\n2. Teaching Sequence: Main Point -> Words & Pictures -> Table & Formulae -> Maths.\n3. Assessment: Complete Test tab and review Result.`;
-      const generatedQA = [];
-      const mainItem = elements.find(e => e.type === 'Main Point');
-      if (mainItem) generatedQA.push({ q: `Main Point of "${title}":`, options: [mainItem.content, 'Unrelated option 1', 'Unrelated option 2', 'Unrelated option 3'], answer: 0, explain: mainItem.content });
-      return { guide, elements, qa: [...appData.qa, ...generatedQA].slice(-8) };
-    }
-    async function callGeminiMultimodal(promptText, apiKey, photoObj = null) {
-      const parts = [{ text: promptText }];
-      if (photoObj && photoObj.base64) parts.push({ inlineData: { mimeType: photoObj.mimeType || 'image/jpeg', data: photoObj.base64 } });
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts }] }) });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error?.message || 'Gemini API request failed');
-      return data.candidates?.[0]?.content?.parts?.[0]?.text || '';
-    }
-    async function runAiGenerate() {
-      if (!requireUnlocked()) return;
-      const title = document.getElementById('lessonTitle').value.trim() || 'Untitled Lesson', text = document.getElementById('lessonText').value.trim(), mode = document.getElementById('aiMode').value, key = document.getElementById('geminiKey').value.trim();
-      if (!text) return setStatus('သင်ခန်းစာစာသား ထည့်သွင်းပါ။');
-      const btn = document.getElementById('aiBtn'); btn.disabled = true; setStatus('AI ထုတ်နေပါသည်...');
-      try {
-        let output = mode === 'gemini' && key ? (() => ({ ...smartGenerateAll(title, text) }))() : smartGenerateAll(title, text);
-        if (mode === 'gemini' && key) {
-          const rawReply = await callGeminiMultimodal(`Analyze this lesson and return STRICT JSON only (no markdown fences): {"teacherGuide":"...","elements":[{"type":"Main Point|Words|Pictures|Table|Maths|Formulae","content":"..."}],"qa":[{"q":"...","options":["...","...","...","..."],"answer":0,"explain":"..."}]}\nTitle: ${title}\nText:\n${text}`, key, null);
-          const aiJson = JSON.parse(rawReply.replace(/^```json\s*/i, '').replace(/```$/i, '').trim());
-          output = { guide: aiJson.teacherGuide || output.guide, elements: aiJson.elements?.length ? aiJson.elements : output.elements, qa: aiJson.qa?.length ? aiJson.qa : output.qa };
-        }
-        appData.title = title; appData.rawText = text; appData.teacherGuide = output.guide; appData.elements = output.elements; appData.qa = output.qa; persist(); renderAll(); setStatus('AI ထုတ်ယူမှု ပြီးစီးပါပြီ။');
-      } catch (err) {
-        const fallback = smartGenerateAll(title, text);
-        appData.title = title; appData.rawText = text; appData.teacherGuide = fallback.guide; appData.elements = fallback.elements; appData.qa = fallback.qa; persist(); renderAll(); setStatus(`Smart Local AI ဖြင့် ထုတ်ပေးထားပါသည် (${err.message})။`);
-      } finally { btn.disabled = false; }
-    }
-    function renderTutorQuestionSelect() { document.getElementById('tutorQSelect').innerHTML = appData.qa.map((item, i) => `<option value="${i}">Q${i + 1}: ${item.q}</option>`).join(''); }
-    function smartTeacherExplanation(item, idx, followupQuestion = '', photoInfo = null) {
-      let msg = `ဆရာ၏ ရှင်းလင်းချက် (Q${idx + 1}):\n"${item.q}"\nအဖြေမှန်: (${String.fromCharCode(65 + item.answer)}) ${item.options[item.answer]}\nရှင်းလင်းချက်: ${item.explain || ''}`;
-      if (photoInfo) msg += `\nဓာတ်ပုံ (${photoInfo.name}) ကို သင်ခန်းစာနှင့် နှိုင်းယှဉ်ရှင်းပြထားပါသည်။`;
-      if (followupQuestion) msg += `\nမေးခွန်း: "${followupQuestion}"\nဆရာ၏ ဖြေကြားချက်: သက်ဆိုင်ရာ ဖော်မြူလာနှင့် အချက်အလက်ကို အဆင့်ဆင့် တွက်ချက်စစ်ဆေးပါ။`;
-      return msg;
-    }
-    async function explainQuestionAsTeacher() {
-      const idx = Number(document.getElementById('tutorQSelect').value || 0), item = appData.qa[idx]; if (!item) return;
-      const outEl = document.getElementById('teacherTutorOutput'), btn = document.getElementById('explainBtn'); btn.disabled = true; outEl.textContent = 'ဆရာ AI ပြင်ဆင်နေပါသည်...';
-      try { outEl.textContent = appData.aiMode === 'gemini' && appData.geminiKey ? await callGeminiMultimodal(`Explain like a patient Burmese teacher:\nQ: ${item.q}\nAnswer: ${item.options[item.answer]}\nNotes: ${item.explain}`, appData.geminiKey, attachedPhoto) : smartTeacherExplanation(item, idx, '', attachedPhoto); }
-      catch (err) { outEl.textContent = smartTeacherExplanation(item, idx, '', attachedPhoto); } finally { btn.disabled = false; }
-    }
-    async function askTeacherFollowup() {
-      const idx = Number(document.getElementById('tutorQSelect').value || 0), item = appData.qa[idx] || appData.qa[0], followup = document.getElementById('studentFollowupInput').value.trim();
-      if (!followup && !attachedPhoto) return alert('မေးခွန်း ရိုက်ထည့်ပါ သို့မဟုတ် ဓာတ်ပုံ ရွေးချယ်ပါ။');
-      const outEl = document.getElementById('teacherTutorOutput'), btn = document.getElementById('askTutorBtn'); btn.disabled = true; outEl.textContent = 'ဆရာ AI ဖြေကြားနေပါသည်...';
-      try { outEl.textContent = appData.aiMode === 'gemini' && appData.geminiKey ? await callGeminiMultimodal(`Answer as a Burmese teacher:\nLesson: ${appData.rawText.slice(0, 1200)}\nQuestion: ${followup || 'Explain this image'}`, appData.geminiKey, attachedPhoto) : smartTeacherExplanation(item || { q: appData.title, options: [''], answer: 0, explain: '' }, idx, followup || 'ဓာတ်ပုံကို ရှင်းပြပေးပါ။', attachedPhoto); }
-      catch (err) { outEl.textContent = smartTeacherExplanation(item || { q: appData.title, options: [''], answer: 0, explain: '' }, idx, followup, attachedPhoto); } finally { btn.disabled = false; }
-    }
+
     function switchTab(tab) {
       if (isCurrentlyLocked() && PROTECTED_TABS.includes(tab)) { switchTab('setting'); return alert('Lock ချထားပါသည်။ Setting တွင် Unlock လုပ်ပါ။'); }
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       document.getElementById(`panel-${tab}`).classList.add('active');
     }
-    function renderElements() {
-      document.getElementById('filterChips').innerHTML = TYPES.map(t => `<button class="chip ${selectedType === t ? 'active' : ''}" onclick="setType('${t}')">${t}</button>`).join('');
-      const list = selectedType === 'All' ? appData.elements : appData.elements.filter(e => e.type === selectedType);
-      document.getElementById('elementsContainer').innerHTML = list.length ? list.map(item => `<div class="card"><div class="badge">${item.type}</div><div>${item.content}</div></div>`).join('') : '<div class="card">အချက်အလက် မရှိသေးပါ။</div>';
-    }
-    function setType(t) { selectedType = t; renderElements(); }
-    function addCustomQA() {
-      if (!requireUnlocked()) return;
-      const q = document.getElementById('qInput').value.trim(), options = ['a0', 'a1', 'a2', 'a3'].map(id => document.getElementById(id).value.trim()), answer = Number(document.getElementById('correctAns').value), explain = document.getElementById('ansExplain').value.trim();
-      if (!q || options.some(o => !o)) return alert('Question နှင့် Option A–D အားလုံး ဖြည့်ပါ။');
-      appData.qa.push({ q, options, answer, explain }); persist();
-      document.getElementById('qInput').value = ''; ['a0', 'a1', 'a2', 'a3', 'ansExplain'].forEach(id => document.getElementById(id).value = '');
-      renderQA(); renderTest(); renderTutorQuestionSelect(); alert('Q&A ထည့်ပြီးပါပြီ။');
-    }
-    function renderQA() { document.getElementById('qaListContainer').innerHTML = appData.qa.map((item, idx) => `<div class="card"><div class="badge">Q${idx + 1} • ANSWER: ${String.fromCharCode(65 + item.answer)}</div><div style="font-weight:bold;">${item.q}</div><div style="font-size:13px; color:#cbd5e1;">${item.options.map((o, i) => `${String.fromCharCode(65 + i)}. ${o}`).join(' | ')}</div></div>`).join(''); }
-    function renderTest() { document.getElementById('testContainer').innerHTML = appData.qa.map((item, idx) => `<div class="card"><div style="font-weight:bold; margin-bottom:8px;">${idx + 1}. ${item.q}</div>${item.options.map((opt, oIdx) => `<label class="opt"><input type="radio" name="q_item_${idx}" value="${oIdx}" />${String.fromCharCode(65 + oIdx)}. ${opt}</label>`).join('')}</div>`).join(''); }
-    function submitTestResult() {
-      let score = 0;
-      const html = appData.qa.map((item, idx) => {
-        const picked = document.querySelector(`input[name="q_item_${idx}"]:checked`), userAns = picked ? Number(picked.value) : -1, ok = userAns === item.answer;
-        if (ok) score++;
-        return `<div class="review-item ${ok ? 'right' : 'wrong'}"><div><strong>${idx + 1}. ${item.q}</strong></div><div>သင့်အဖြေ: ${userAns >= 0 ? `${String.fromCharCode(65 + userAns)}. ${item.options[userAns]}` : 'မဖြေရသေးပါ'}</div>${!ok ? `<div>အဖြေမှန်: ${String.fromCharCode(65 + item.answer)}. ${item.options[item.answer]}</div>` : ''}</div>`;
-      }).join('');
-      const total = appData.qa.length || 1, pct = Math.round((score / total) * 100);
-      document.getElementById('resultScore').textContent = `Result: ${score} / ${total} (${pct}%)`;
-      document.getElementById('resultFeedback').textContent = pct >= 80 ? 'အလွန်ကောင်းမွန်ပါသည်။' : pct >= 50 ? 'အောင်မြင်ပါသည်။' : 'ပြန်လည်လေ့လာပါ။';
-      document.getElementById('integritySummary').innerHTML = `<strong>Proctor Integrity Score:</strong> ${getIntegrityScore()}%`;
-      document.getElementById('resultBreakdown').innerHTML = html; document.getElementById('resultPanel').style.display = 'block';
-    }
+
     function renderAll() {
-      document.getElementById('aiMode').value = appData.aiMode || 'smart'; document.getElementById('geminiKey').value = appData.geminiKey || '';
+      document.getElementById('aiMode').value = appData.aiMode || 'gemini';
+      document.getElementById('geminiKey').value = appData.geminiKey || '';
       document.getElementById('proctorEnabledSelect').value = String(appData.proctorEnabled !== false);
       document.getElementById('voiceAlertEnabledSelect').value = String(appData.voiceAlertEnabled !== false);
       document.getElementById('alertVoiceLangSelect').value = appData.alertVoiceLang || 'my-MM';
       document.getElementById('p2pRoomInput').value = appData.p2pRoom || 'edu-exam-room-1';
-      document.getElementById('lessonTitle').value = appData.title; document.getElementById('lessonText').value = appData.rawText;
-      document.getElementById('guideTitle').textContent = appData.title; document.getElementById('guideText').value = appData.teacherGuide;
-      renderElements(); renderQA(); renderTest(); renderTutorQuestionSelect(); renderProctorLogs(); updateLockBadge();
+      document.getElementById('subjectName').value = appData.subject || '';
+      document.getElementById('lessonTitle').value = appData.title || '';
+      document.getElementById('lessonText').value = appData.rawText || '';
+      renderQA(); renderTest(); renderTutorQuestionSelect(); renderProctorLogs(); updateLockBadge();
       if (isCurrentlyLocked()) switchTab('test');
     }
     setupP2pChannel(); renderAll();
