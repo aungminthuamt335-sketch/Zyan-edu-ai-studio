@@ -1,586 +1,728 @@
-<!DOCTYPE html>                                                                              <html lang="my">
-<head>                                                                                         <meta charset="UTF-8" />                                                                     <meta name="viewport" content="width=device-width, initial-scale=1.0" />                     <title>AI Education Studio — All Subjects</title>                                            <style>
+cat << 'EOF' > /sdcard/Download/index.html
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Myanmar Edu AI Studio — Grade 4 to 12</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    :root {
+      --bg-0: #060b16;
+      --bg-1: #0b1324;
+      --surface: rgba(15, 23, 42, 0.82);
+      --surface-2: rgba(2, 6, 23, 0.78);
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(99, 102, 241, 0.45);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-2: #8b5cf6;
+      --cyan: #06b6d4;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
     * { box-sizing: border-box; }
-    body { font-family: sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; }
-    .wrap { max-width: 940px; margin: auto; background: #1e293b; padding: 20px; border-radius: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.35); }
-    .top-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }                                                     h1 { margin: 0 0 4px; font-size: 21px; }                                                     .sub { color: #94a3b8; font-size: 13px; margin-bottom: 10px; }                               .status-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .lock-pill { padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: bold; border: 1px solid #334155; background: #0f172a; color: #6ee7b7; }
-    .lock-pill.locked { color: #fca5a5; border-color: #991b1b; background: #450a0a; }            .proctor-pill { padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: bold; border: 1px solid #1d4ed8; background: #172554; color: #93c5fd; }                            .proctor-pill.alert { border-color: #ef4444; background: #450a0a; color: #fca5a5; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }                     .tab-btn { flex: 1; min-width: 110px; padding: 9px 10px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #cbd5e1; font-size: 13px; font-weight: bold; cursor: pointer; }
-    .tab-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
-    .panel { display: none; }
-    .panel.active { display: block; }                                                            .card { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 14px; margin-bottom: 12px; }                                                                        label { display: block; font-size: 13px; color: #cbd5e1; margin: 10px 0 5px; }
-    input[type="text"], input[type="password"], input[type="file"], textarea, select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; background: #020617; color: #f8fafc; font-size: 14px; font-family: inherit; }                                       textarea { min-height: 130px; line-height: 1.55; }
-    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .btn-green { padding: 10px 15px; border: none; border-radius: 8px; background: #10b981; color: #06281e; font-weight: bold; font-size: 14px; cursor: pointer; }
-    .btn-purple { padding: 10px 15px; border: none; border-radius: 8px; background: #8b5cf6; color: #fff; font-weight: bold; font-size: 14px; cursor: pointer; }
-    .btn-blue { padding: 10px 15px; border: none; border-radius: 8px; background: #3b82f6; color: #fff; font-weight: bold; font-size: 14px; cursor: pointer; }
-    .btn-amber { padding: 9px 13px; border: none; border-radius: 8px; background: #f59e0b; color: #1e1b08; font-weight: bold; font-size: 13px; cursor: pointer; }
-    .btn-teal { padding: 9px 13px; border: none; border-radius: 8px; background: #14b8a6; color: #042f2e; font-weight: bold; font-size: 13px; cursor: pointer; }
-    .btn-red { padding: 10px 14px; border: none; border-radius: 8px; background: #ef4444; color: #fff; font-weight: bold; font-size: 13px; cursor: pointer; }
-    .btn-ghost { padding: 9px 12px; border: 1px solid #475569; border-radius: 8px; background: #1e293b; color: #e2e8f0; font-size: 13px; cursor: pointer; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background-color: var(--bg-0);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(139, 92, 246, 0.20), transparent 38%),
+        radial-gradient(circle at 50% 100%, rgba(6, 182, 212, 0.14), transparent 45%),
+        linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle architectural dot grid */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.13) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.65), rgba(0,0,0,0.12));
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
+
+    /* Sticky Glass Header */
+    .hero-header {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 16px 20px;
+      border-radius: var(--radius-xl);
+      background: rgba(10, 17, 34, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .brand-group { display: flex; align-items: center; gap: 14px; }
+    .brand-mark {
+      width: 46px; height: 46px; border-radius: 14px;
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 18px; color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
+      flex-shrink: 0;
+    }
+    h1 { margin: 0; font-size: clamp(18px, 2.4vw, 24px); letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+
+    .status-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .pill {
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.12); color: #6ee7b7;
+      white-space: nowrap;
+    }
+    .pill.info { border-color: rgba(59, 130, 246, 0.4); background: rgba(59, 130, 246, 0.14); color: #93c5fd; }
+    .pill.locked, .pill.alert { border-color: rgba(239, 68, 68, 0.55); background: rgba(127, 29, 29, 0.35); color: #fca5a5; }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      padding: 7px; border-radius: var(--radius-lg);
+      background: rgba(10, 17, 34, 0.72);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      flex: 1; min-width: 118px;
+      padding: 10px 14px; border-radius: var(--radius-md);
+      border: 1px solid transparent; background: transparent;
+      color: var(--muted); font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+    .tab-btn.active {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(59,130,246,0.95), rgba(139,92,246,0.9));
+      border-color: rgba(255,255,255,0.16);
+      box-shadow: 0 8px 20px rgba(59,130,246,0.28);
+    }
+
+    .panel { display: none; animation: fadeIn 0.2s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Layout Grids */
+    .study-layout { display: grid; grid-template-columns: 1.45fr 0.95fr; gap: 16px; align-items: start; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
+    /* Cards & Inputs */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.03em;
+      background: rgba(59, 130, 246, 0.18); color: #bfdbfe; border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+    .badge.ai { background: rgba(139, 92, 246, 0.2); color: #ede9fe; border-color: rgba(139, 92, 246, 0.4); }
+    .badge.ok { background: rgba(16, 185, 129, 0.18); color: #a7f3d0; border-color: rgba(16, 185, 129, 0.38); }
+    .badge.warn { background: rgba(239, 68, 68, 0.18); color: #fecaca; border-color: rgba(239, 68, 68, 0.4); }
+
+    label { display: block; font-size: 12.5px; font-weight: 600; color: #cbd5e1; margin: 10px 0 5px; }
+    input[type="text"], input[type="password"], input[type="file"], textarea, select {
+      width: 100%; padding: 11px 13px; border-radius: var(--radius-md);
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); font-size: 14px; font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none; border-color: var(--border-strong);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+    }
+    textarea { min-height: 150px; line-height: 1.65; resize: vertical; }
+
+    .syllabus-banner {
+      margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(6,182,212,0.08));
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      font-size: 12.5px; color: #cbd5e1; line-height: 1.55;
+    }
+
+    /* Buttons */
     .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
-    .opt { display: block; padding: 8px 11px; margin: 6px 0; border-radius: 8px; background: #1e293b; border: 1px solid #334155; cursor: pointer; font-size: 14px; }
-    .opt input { margin-right: 8px; }
-    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: bold; background: #1d4ed8; color: #dbeafe; margin-bottom: 6px; }
-    .ai-badge { background: #5b21b6; color: #ede9fe; }
-    .sec-badge { background: #065f46; color: #d1fae5; }
-    .warn-badge { background: #7f1d1d; color: #fecaca; }
-    .status-note { font-size: 12px; color: #93c5fd; margin-top: 8px; line-height: 1.5; }
-    .photo-preview { max-width: 100%; max-height: 240px; border-radius: 10px; border: 1px solid #334155; margin-top: 10px; display: none; }
-    .tutor-box { margin-top: 12px; padding: 13px; border-radius: 10px; background: #172554; border: 1px solid #2563eb; font-size: 14px; line-height: 1.65; color: #e0f2fe; white-space: pre-line; }
-    .result-box { margin-top: 14px; padding: 14px; border-radius: 10px; background: #020617; border: 1px solid #334155; display: none; }
-    .score { font-size: 20px; font-weight: bold; color: #6ee7b7; margin-bottom: 6px; }
-    .integrity-box { margin-top: 10px; padding: 12px; border-radius: 8px; background: #1e293b; border: 1px solid #475569; font-size: 13px; line-height: 1.6; }
-    .log-list { margin-top: 8px; max-height: 180px; overflow-y: auto; font-size: 12px; background: #020617; padding: 8px 10px; border-radius: 8px; border: 1px solid #334155; }
-    .log-item { padding: 4px 0; border-bottom: 1px solid #1e293b; color: #fca5a5; }
+    .btn {
+      padding: 10px 14px; border: none; border-radius: var(--radius-md);
+      font-weight: 700; font-size: 13px; cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:hover { filter: brightness(1.08); }
+    .btn-green { background: linear-gradient(135deg, #10b981, #059669); color: #032218; }
+    .btn-purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; }
+    .btn-blue { background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff; }
+    .btn-amber { background: linear-gradient(135deg, #f59e0b, #d97706); color: #1c1404; }
+    .btn-teal { background: linear-gradient(135deg, #14b8a6, #0d9488); color: #042825; }
+    .btn-red { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; }
+    .btn-ghost { background: rgba(30, 41, 59, 0.85); color: #e2e8f0; border: 1px solid var(--border); }
+
+    .status-note { font-size: 12.5px; color: #93c5fd; margin-top: 9px; line-height: 1.55; }
+    .photo-preview { max-width: 100%; max-height: 240px; border-radius: var(--radius-md); border: 1px solid var(--border); margin-top: 10px; display: none; }
+
+    .ai-output {
+      margin-top: 12px; padding: 15px 16px; border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.92);
+      border-left: 4px solid var(--cyan);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-size: 14px; line-height: 1.75; color: #e2e8f0; white-space: pre-line;
+    }
+
+    /* Saved Files Library */
+    .library-sticky { position: sticky; top: 104px; max-height: calc(100vh - 130px); overflow-y: auto; }
+    .file-item {
+      padding: 12px; border-radius: var(--radius-md);
+      background: var(--surface-2); border: 1px solid var(--border);
+      margin-top: 10px; transition: border-color 0.15s ease;
+    }
+    .file-item:hover { border-color: var(--border-strong); }
+    .file-title { font-weight: 700; font-size: 13.5px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .file-meta { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+
+    /* Flashcards */
+    .flash-stage { perspective: 1000px; }
+    .flash-box {
+      min-height: 220px; padding: 28px 22px; border-radius: var(--radius-xl);
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 18px 36px rgba(0,0,0,0.35);
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+      cursor: pointer; transition: transform 0.25s ease, border-color 0.2s ease;
+    }
+    .flash-box.flipped { border-color: rgba(16, 185, 129, 0.55); transform: rotateY(4deg); }
+    .flash-side { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: #93c5fd; margin-bottom: 10px; }
+    .flash-text { font-size: clamp(17px, 2.2vw, 22px); line-height: 1.65; font-weight: 700; }
+
+    /* Quiz & Result */
+    .opt {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 13px; margin: 7px 0; border-radius: var(--radius-md);
+      background: var(--surface-2); border: 1px solid var(--border); cursor: pointer; font-size: 14px;
+    }
+    .opt:hover { border-color: var(--border-strong); }
+    .result-box { margin-top: 14px; padding: 16px; border-radius: var(--radius-lg); background: var(--surface-2); border: 1px solid var(--border); display: none; }
+    .score { font-size: 22px; font-weight: 800; color: #6ee7b7; margin-bottom: 6px; }
+    .review-item { padding: 12px; border-radius: var(--radius-md); margin-top: 10px; font-size: 13px; line-height: 1.6; }
+    .right { background: rgba(6, 78, 59, 0.72); border: 1px solid rgba(16, 185, 129, 0.45); color: #d1fae5; }
+    .wrong { background: rgba(127, 29, 29, 0.72); border: 1px solid rgba(239, 68, 68, 0.45); color: #fee2e2; }
+
+    /* Proctor Logs */
+    .log-list {
+      margin-top: 10px; max-height: 170px; overflow-y: auto;
+      font-size: 12px; background: var(--surface-2); padding: 10px 12px;
+      border-radius: var(--radius-md); border: 1px solid var(--border);
+    }
+    .log-item { padding: 5px 0; border-bottom: 1px solid rgba(148,163,184,0.12); color: #fca5a5; }
     .log-item.info { color: #93c5fd; }
-    .review-item { padding: 10px; border-radius: 8px; margin-top: 8px; font-size: 13px; line-height: 1.6; }
-    .right { background: #064e3b; color: #d1fae5; }
-    .wrong { background: #7f1d1d; color: #fee2e2; }
-    @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 999px; }
+
+    @media (max-width: 900px) {
+      .study-layout { grid-template-columns: 1fr; }
+      .library-sticky { position: static; max-height: none; }
+    }
+    @media (max-width: 640px) {
+      .grid2, .grid3 { grid-template-columns: 1fr; }
+      .app-shell { padding: 12px 10px 32px; }
+      .hero-header { top: 6px; padding: 14px; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top-bar">
-      <div>
-        <h1>AI Education Studio</h1>
-        <div class="sub">All Subjects Ready • Lesson &amp; Notes • Q &amp; A • Test &amp; Result • Photo &amp; Voice AI • Voice Alert</div>
+  <div class="app-shell">
+    <header class="hero-header">
+      <div class="brand-group">
+        <div class="brand-mark">AI</div>
+        <div>
+          <h1>Myanmar Edu AI Studio</h1>
+          <div class="sub">Grade 4 – 12 • Glass Workspace • PDF / TXT / Photo Library • Flashcards • Proctor</div>
+        </div>
       </div>
       <div class="status-pills">
-        <div id="proctorStatusPill" class="proctor-pill">Proctor: Clean (100%)</div>
-        <div id="lockStatusPill" class="lock-pill">No Password</div>
+        <div id="gradePill" class="pill info">Grade 4 • Science</div>
+        <div id="proctorPill" class="pill">Proctor: Clean</div>
+        <div id="lockPill" class="pill">No Password</div>
       </div>
-    </div>
+    </header>
 
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="lesson" onclick="switchTab('lesson')">Lesson &amp; Notes</button>
+    <nav class="tabs" aria-label="Main Sections">
+      <button class="tab-btn active" data-tab="study" onclick="switchTab('study')">Self-Study &amp; Files</button>
+      <button class="tab-btn" data-tab="flash" onclick="switchTab('flash')">Flashcards</button>
       <button class="tab-btn" data-tab="qa" onclick="switchTab('qa')">Q &amp; A</button>
       <button class="tab-btn" data-tab="test" onclick="switchTab('test')">Test &amp; Result</button>
       <button class="tab-btn" data-tab="setting" onclick="switchTab('setting')">Setting</button>
-    </div>
+    </nav>
 
-    <div id="panel-lesson" class="panel active">
-      <div class="card">
-        <div class="badge">ANY SUBJECT LESSON &amp; TEXT FILE</div>
-        <div class="grid2">
-          <div>
-            <label for="subjectName">Subject (ဘာသာရပ်)</label>
-            <input id="subjectName" type="text" placeholder="ဥပမာ - မြန်မာ၊ အင်္ဂလိပ်၊ သိပ္ပံ၊ သမိုင်း၊ သင်္ချာ..." />
-          </div>
-          <div>
-            <label for="lessonTitle">Topic / Lesson Title (ခေါင်းစဉ်)</label>
-            <input id="lessonTitle" type="text" placeholder="သင်ခန်းစာ ခေါင်းစဉ် ရိုက်ထည့်ပါ..." />
+    <section id="panel-study" class="panel active">
+      <div class="study-layout">
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <span class="badge">GRADE 4–12 AUTO SYLLABUS</span>
+              <span class="badge ai">SOURCE-GROUNDED AI</span>
+            </div>
+            <div class="grid3">
+              <div>
+                <label for="gradeSelect">အတန်း (Grade 4 – 12)</label>
+                <select id="gradeSelect" onchange="onGradeOrSubjectChange()">
+                  <option value="Grade 4 (စတုတ္ထတန်း)">Grade 4 (စတုတ္ထတန်း)</option>
+                  <option value="Grade 5 (ပဉ္စမတန်း)">Grade 5 (ပဉ္စမတန်း)</option>
+                  <option value="Grade 6 (ဆဋ္ဌမတန်း)">Grade 6 (ဆဋ္ဌမတန်း)</option>
+                  <option value="Grade 7 (သတ္တမတန်း)">Grade 7 (သတ္တမတန်း)</option>
+                  <option value="Grade 8 (အဋ္ဌမတန်း)">Grade 8 (အဋ္ဌမတန်း)</option>
+                  <option value="Grade 9 (နဝမတန်း)">Grade 9 (နဝမတန်း)</option>
+                  <option value="Grade 10 (ဒသမတန်း)">Grade 10 (ဒသမတန်း)</option>
+                  <option value="Grade 11 (ဧကာဒသမတန်း)">Grade 11 (ဧကာဒသမတန်း)</option>
+                  <option value="Grade 12 (ဒွါဒသမတန်း)">Grade 12 (ဒွါဒသမတန်း)</option>
+                </select>
+              </div>
+              <div>
+                <label for="subjectSelect">ဘာသာရပ် (Subject)</label>
+                <select id="subjectSelect" onchange="onGradeOrSubjectChange()">
+                  <option value="မြန်မာစာ (Myanmar)">မြန်မာစာ (Myanmar)</option>
+                  <option value="အင်္ဂလိပ်စာ (English)">အင်္ဂလိပ်စာ (English)</option>
+                  <option value="သင်္ချာ (Mathematics)">သင်္ချာ (Mathematics)</option>
+                  <option value="သိပ္ပံ (Science)">သိပ္ပံ (Science)</option>
+                  <option value="လူမှုရေး (Social Studies)">လူမှုရေး (Social Studies)</option>
+                  <option value="ရူပဗေဒ (Physics)">ရူပဗေဒ (Physics)</option>
+                  <option value="ဓာတုဗေဒ (Chemistry)">ဓာတုဗေဒ (Chemistry)</option>
+                  <option value="ဇီဝဗေဒ (Biology)">ဇီဝဗေဒ (Biology)</option>
+                  <option value="သမိုင်း (History)">သမိုင်း (History)</option>
+                  <option value="ပထဝီဝင် (Geography)">ပထဝီဝင် (Geography)</option>
+                  <option value="ဘောဂဗေဒ (Economics)">ဘောဂဗေဒ (Economics)</option>
+                </select>
+              </div>
+              <div>
+                <label for="chapterInput">အခန်း / ခေါင်းစဉ်</label>
+                <input id="chapterInput" type="text" placeholder="ဥပမာ - Chapter 1 / Unit 2" onchange="saveStudyMeta()" />
+              </div>
+            </div>
+            <div id="syllabusHintBox" class="syllabus-banner"></div>
+
+            <div class="grid3">
+              <div>
+                <label for="pdfFileInput">PDF ဖိုင် (.pdf)</label>
+                <input id="pdfFileInput" type="file" accept=".pdf,application/pdf" onchange="handlePdfUpload(event)" />
+              </div>
+              <div>
+                <label for="textFileInput">စာသားဖိုင် (.txt / .md)</label>
+                <input id="textFileInput" type="file" accept=".txt,.md,text/plain" onchange="handleFileUpload(event)" />
+              </div>
+              <div>
+                <label for="photoInput">စာအုပ်ဓာတ်ပုံ</label>
+                <input id="photoInput" type="file" accept="image/*" capture="environment" onchange="handlePhotoSelected(event)" />
+              </div>
+            </div>
+            <div id="pdfStatusNote" class="status-note"></div>
+            <img id="photoPreviewImg" class="photo-preview" alt="Textbook Photo" />
+            <div id="photoStatusNote" class="status-note"></div>
+
+            <label for="lessonText">သင်ခန်းစာစာသား</label>
+            <textarea id="lessonText" placeholder="PDF/TXT ဖိုင်တင်လိုက်ရင် စာသားတွေ မှတ်တမ်းထဲ သိမ်းပြီး ဒီမှာ ပေါ်လာပါမည်..." onchange="saveStudyMeta()"></textarea>
+
+            <div class="row">
+              <button class="btn btn-green" onclick="saveCurrentAsLibraryFile()">မှတ်တမ်းထဲ သိမ်းမည်</button>
+              <button class="btn btn-purple" onclick="runSelfStudy('keypoints')">အဓိကချက်များ</button>
+              <button class="btn btn-amber" onclick="runSelfStudy('summary')">အနှစ်ချုပ်</button>
+              <button class="btn btn-teal" onclick="runSelfStudy('flashcards')">Flashcard ထုတ်မည်</button>
+              <button class="btn btn-blue" onclick="runSelfStudy('quiz')">မေးခွန်း (5) ခု</button>
+            </div>
+            <div class="row">
+              <button class="btn btn-ghost" onclick="startVoiceQuestion()">အသံဖြင့် မေးမည်</button>
+              <select id="voiceLangSelect" style="width:auto; min-width:145px;">
+                <option value="my-MM">မြန်မာ (my-MM)</option>
+                <option value="en-US">English (en-US)</option>
+              </select>
+              <button class="btn btn-ghost" onclick="speakAiOutput()">နားထောင်မည်</button>
+              <button class="btn btn-ghost" onclick="stopSpeaking()">ရပ်မည်</button>
+            </div>
+            <div id="studyStatus" class="status-note"></div>
+            <div id="aiStudyOutput" class="ai-output">အတန်း/ဘာသာရပ် ရွေးပြီး PDF/TXT သို့မဟုတ် ဓာတ်ပုံထည့်၍ သပ်သပ်ရပ်ရပ် လေ့လာနိုင်ပါပြီ။</div>
           </div>
         </div>
-        <label for="textFileInput">Upload Text File (.txt / .md)</label>
-        <input id="textFileInput" type="file" accept=".txt,.md,text/plain" onchange="handleFileUpload(event)" />
-        <label for="lessonText">Lesson Content / Notes (သင်ခန်းစာ စာသား အပြည့်အစုံ)</label>
-        <textarea id="lessonText" placeholder="ဘယ်ဘာသာရပ်ရဲ့ သင်ခန်းစာစာသားမဆို ဒီနေရာမှာ ထည့်နိုင်ပါတယ်..."></textarea>
-        <div class="row">
-          <button class="btn-green" onclick="saveLessonOnly()">Save Lesson</button>
-          <button id="aiQuizBtn" class="btn-purple" onclick="generateQuestionsFromLesson()">Generate Q&amp;A with Gemini AI</button>
-          <button class="btn-ghost" onclick="clearLesson()">Clear</button>
-        </div>
-        <div id="lessonStatus" class="status-note"></div>
+
+        <aside class="card library-sticky">
+          <div class="card-head">
+            <span class="badge ok">SAVED FILES LIBRARY</span>
+            <button class="btn btn-red" style="padding:6px 10px; font-size:11.5px;" onclick="clearAllSavedFiles()">Clear All</button>
+          </div>
+          <input id="fileSearchInput" type="text" placeholder="ဖိုင်နာမည် / အတန်း / ဘာသာရပ် ရှာရန်..." oninput="renderSavedFiles()" />
+          <div id="savedFilesList"></div>
+        </aside>
       </div>
-    </div>
+    </section>
 
-    <div id="panel-qa" class="panel">
+    <section id="panel-flash" class="panel">
       <div class="card">
-        <div class="badge">ADD QUESTION &amp; ANSWER</div>
-        <label for="qInput">Question (မေးခွန်း)</label>
-        <input id="qInput" type="text" placeholder="မေးခွန်း ရိုက်ထည့်ပါ..." />
-        <div class="grid2">
-          <div><label>Option A</label><input id="a0" type="text" placeholder="အဖြေ A" /></div>
-          <div><label>Option B</label><input id="a1" type="text" placeholder="အဖြေ B" /></div>
-          <div><label>Option C</label><input id="a2" type="text" placeholder="အဖြေ C" /></div>
-          <div><label>Option D</label><input id="a3" type="text" placeholder="အဖြေ D" /></div>
+        <div class="card-head">
+          <span class="badge ai">FLASHCARD DECK</span>
+          <span id="flashMeta" class="status-note" style="margin:0;">Card 0 / 0</span>
         </div>
-        <div class="grid2">
-          <div>
-            <label for="correctAns">Correct Answer (အဖြေမှန်)</label>
-            <select id="correctAns"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+        <div class="flash-stage">
+          <div id="flashBox" class="flash-box" onclick="flipFlashcard()">
+            <div id="flashSide" class="flash-side">FRONT</div>
+            <div id="flashText" class="flash-text">Flashcard မရှိသေးပါ။</div>
           </div>
-          <div><label for="ansExplain">Explanation (ရှင်းလင်းချက်)</label><input id="ansExplain" type="text" placeholder="အဖြေမှန်ရတဲ့ ရှင်းလင်းချက်..." /></div>
         </div>
         <div class="row">
-          <button class="btn-green" onclick="addCustomQA()">Save Q&amp;A</button>
-          <button class="btn-red" onclick="clearAllQA()">Clear All Q&amp;A</button>
+          <button class="btn btn-ghost" onclick="prevFlashcard()">Previous</button>
+          <button class="btn btn-blue" onclick="flipFlashcard()">Flip Card</button>
+          <button class="btn btn-ghost" onclick="nextFlashcard()">Next</button>
+          <button class="btn btn-green" onclick="markFlashcard(true)">Mastered</button>
+          <button class="btn btn-amber" onclick="markFlashcard(false)">Review Again</button>
         </div>
+      </div>
+      <div class="card">
+        <span class="badge">ADD FLASHCARD MANUALLY</span>
+        <div class="grid2">
+          <div><label for="fcFront">Front</label><input id="fcFront" type="text" /></div>
+          <div><label for="fcBack">Back</label><input id="fcBack" type="text" /></div>
+        </div>
+        <div class="row">
+          <button class="btn btn-green" onclick="addManualFlashcard()">Add Flashcard</button>
+          <button class="btn btn-red" onclick="clearFlashcards()">Clear All</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-qa" class="panel">
+      <div class="card">
+        <span class="badge">CUSTOM Q &amp; A BANK</span>
+        <label for="qInput">မေးခွန်း</label><input id="qInput" type="text" />
+        <div class="grid2">
+          <div><label>Option A</label><input id="a0" type="text" /></div>
+          <div><label>Option B</label><input id="a1" type="text" /></div>
+          <div><label>Option C</label><input id="a2" type="text" /></div>
+          <div><label>Option D</label><input id="a3" type="text" /></div>
+        </div>
+        <div class="grid2">
+          <div><label for="correctAns">အဖြေမှန်</label><select id="correctAns"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div>
+          <div><label for="ansExplain">ရှင်းလင်းချက်</label><input id="ansExplain" type="text" /></div>
+        </div>
+        <div class="row"><button class="btn btn-green" onclick="addCustomQA()">Save Q&amp;A</button><button class="btn btn-red" onclick="clearAllQA()">Clear All</button></div>
       </div>
       <div id="qaListContainer"></div>
-    </div>
+    </section>
 
-    <div id="panel-test" class="panel">
+    <section id="panel-test" class="panel">
       <div class="card">
-        <div class="badge warn-badge">PROCTOR AI — CHEATING, P2P &amp; VOICE ALERT</div>
-        <div style="font-size:13px; color:#cbd5e1; line-height:1.55;">စာဖြေစဉ် Tab ပြောင်းခြင်း၊ Copy/Paste ကူးယူခြင်း နှင့် P2P peer signal များကို စစ်ဆေးပြီး အသံဖြင့် သတိပေးပါသည်။</div>
-        <div class="row">
-          <button class="btn-ghost" onclick="sendP2pPingTest()">Test P2P Signal</button>
-          <button class="btn-ghost" onclick="testVoiceAlertNow()">Test Voice Alert</button>
-          <button class="btn-ghost" onclick="clearProctorLogs()">Clear Logs</button>
+        <div class="card-head">
+          <span class="badge warn">PROCTOR AI &amp; VOICE ALERT</span>
+          <div class="row" style="margin:0;">
+            <button class="btn btn-ghost" onclick="testVoiceAlertNow()">Test Voice</button>
+            <button class="btn btn-ghost" onclick="clearProctorLogs()">Clear Logs</button>
+          </div>
         </div>
-        <div id="proctorLiveLog" class="log-list"><div class="log-item info">Proctor AI monitoring ready.</div></div>
+        <div id="proctorLiveLog" class="log-list"></div>
       </div>
-
       <div id="testContainer"></div>
-      <button class="btn-blue" onclick="submitTestResult()">Submit Test &amp; Show Result</button>
-
+      <button class="btn btn-blue" onclick="submitTestResult()">Submit Test &amp; Show Result</button>
       <div id="resultPanel" class="result-box">
         <div id="resultScore" class="score"></div>
-        <div id="resultFeedback" style="font-size:14px; color:#cbd5e1;"></div>
-        <div id="integritySummary" class="integrity-box"></div>
         <div id="resultBreakdown"></div>
       </div>
+    </section>
 
-      <div class="card" style="margin-top:14px;">
-        <div class="badge ai-badge">TEACHER AI — PHOTO ASK, MYANMAR/ENGLISH VOICE ASK &amp; LISTEN</div>
-        <div style="font-size:13px; color:#cbd5e1; line-height:1.55;">သင်ခန်းစာထဲက မေးခွန်းဖြစ်စေ၊ ဓာတ်ပုံဖြစ်စေ၊ မြန်မာ/English အသံနဲ့ဖြစ်စေ လွတ်လွတ်လပ်လပ် မေးမြန်းပြီး အဖြေကို အသံဖြင့် နားထောင်နိုင်ပါသည်။</div>
-        <div class="grid2">
-          <div><label for="tutorQSelect">Select Question (မေးခွန်းရွေးရန်)</label><select id="tutorQSelect"></select></div>
-          <div>
-            <label for="voiceLangSelect">Voice Language (အသံဘာသာစကား)</label>
-            <select id="voiceLangSelect"><option value="my-MM">မြန်မာအသံ (Myanmar my-MM)</option><option value="en-US">English Voice (en-US)</option></select>
-          </div>
-        </div>
-        <div class="grid2">
-          <div><label for="studentFollowupInput">Ask Anything (မေးခွန်း ရိုက်ထည့်ပါ သို့မဟုတ် အသံဖြင့် မေးပါ)</label><input id="studentFollowupInput" type="text" placeholder="မေးချင်တာ ရိုက်ထည့်ပါ..." /></div>
-          <div><label for="photoAskInput">Photo / Camera (ဓာတ်ပုံရွေးရန် / ရိုက်ရန်)</label><input id="photoAskInput" type="file" accept="image/*" capture="environment" onchange="handlePhotoSelected(event)" /></div>
-        </div>
-        <img id="photoPreviewImg" class="photo-preview" alt="Selected Photo Preview" />
-        <div id="photoStatusNote" class="status-note"></div>
-        <div class="row">
-          <button id="explainBtn" class="btn-purple" onclick="explainQuestionAsTeacher()">ဆရာလို ရှင်းပြပေးပါ</button>
-          <button id="askTutorBtn" class="btn-amber" onclick="askTeacherFollowup()">မေးခွန်း / ဓာတ်ပုံ ဖြေပေးပါ</button>
-          <button id="voiceListenBtn" class="btn-teal" onclick="speakCurrentTutorOutput()">အသဖြင့် နားထောင်မည်</button>
-          <button id="stopSpeechBtn" class="btn-ghost" onclick="stopSpeaking()">အသံရပ်မည်</button>
-        </div>
-        <div class="row" style="margin-top:8px;">
-          <button id="micAskBtn" class="btn-green" onclick="startVoiceQuestion()">အသံဖြင့် မေးမည (Mic)</button>
-          <span id="micStatusText" class="status-note" style="margin-top:0;"></span>
-        </div>
-        <div id="teacherTutorOutput" class="tutor-box">ဆရာ AI အဆင်သင့် ရှိနေပါသည်။ မေးခွန်း၊ ဓာတ်ပုံ သို့မဟတ် အသံဖြင့် မေးမြန်းနိုင်ပါသည်။</div>
-      </div>
-    </div>
-
-    <div id="panel-setting" class="panel">
+    <section id="panel-setting" class="panel">
       <div class="card">
-        <div class="badge sec-badge">PASSWORD LOCK</div>
-        <div class="grid2">
-          <div><label for="newPasswordInput">New Password</label><input id="newPasswordInput" type="password" placeholder="Password အသစ်..." /></div>
-          <div><label for="confirmPasswordInput">Confirm Password</label><input id="confirmPasswordInput" type="password" placeholder="Password ထပ်ရိုက်ပါ..." /></div>
-        </div>
-        <div class="row">
-          <button class="btn-green" onclick="setPassword()">Save Password</button>
-          <button class="btn-blue" onclick="lockAppNow()">Lock Now</button>
-          <button class="btn-red" onclick="removePassword()">Remove Password</button>
-        </div>
-        <div style="margin-top:14px; border-top:1px solid #334155; padding-top:12px;">
-          <label for="unlockPasswordInput">Unlock Password</label>
-          <div class="row" style="margin-top:6px;">
-            <input id="unlockPasswordInput" type="password" placeholder="Password ရိုက်ထည့်ပါ..." style="flex:1; min-width:200px;" />
-            <button class="btn-green" onclick="unlockApp()">Unlock</button>
-          </div>
-        </div>
-        <div id="securityStatus" class="status-note"></div>
+        <span class="badge ai">GEMINI API KEY</span>
+        <label for="geminiKey">Gemini API Key (AIza...)</label>
+        <input id="geminiKey" type="password" placeholder="AIza..." onchange="saveConfig()" />
       </div>
-
       <div class="card">
-        <div class="badge ai-badge">GEMINI AI &amp; VOICE ALERT SETTING</div>
+        <span class="badge ok">TEACHER PASSWORD LOCK</span>
         <div class="grid2">
-          <div><label for="aiMode">AI Mode</label><select id="aiMode" onchange="saveAiConfig()"><option value="gemini">Gemini API (Recommended for Any Subject)</option><option value="basic">Lesson Text Matcher (No Key)</option></select></div>
-          <div><label for="geminiKey">Gemini API Key</label><input id="geminiKey" type="password" placeholder="AIza..." onchange="saveAiConfig()" /></div>
+          <div><label for="newPasswordInput">New Password</label><input id="newPasswordInput" type="password" /></div>
+          <div><label for="confirmPasswordInput">Confirm Password</label><input id="confirmPasswordInput" type="password" /></div>
         </div>
+        <div class="row"><button class="btn btn-green" onclick="setPassword()">Save Password</button><button class="btn btn-blue" onclick="lockAppNow()">Lock Now</button><button class="btn btn-red" onclick="removePassword()">Remove</button></div>
+        <div class="row" style="margin-top:12px;"><input id="unlockPasswordInput" type="password" placeholder="Unlock Password" style="flex:1;" /><button class="btn btn-green" onclick="unlockApp()">Unlock</button></div>
+      </div>
+      <div class="card">
+        <span class="badge warn">PROCTOR &amp; VOICE ALERT</span>
         <div class="grid2">
-          <div><label for="proctorEnabledSelect">Cheating &amp; P2P Monitoring</label><select id="proctorEnabledSelect" onchange="saveAiConfig()"><option value="true">Enabled</option><option value="false">Disabled</option></select></div>
-          <div><label for="voiceAlertEnabledSelect">Voice Alert</label><select id="voiceAlertEnabledSelect" onchange="saveAiConfig()"><option value="true">Enabled</option><option value="false">Disabled</option></select></div>
-        </div>
-        <div class="grid2">
-          <div><label for="alertVoiceLangSelect">Alert Voice Language</label><select id="alertVoiceLangSelect" onchange="saveAiConfig()"><option value="my-MM">မြန်မာအသံ (my-MM)</option><option value="en-US">English Voice (en-US)</option></select></div>
-          <div><label for="p2pRoomInput">P2P Room ID</label><input id="p2pRoomInput" type="text" value="edu-exam-room-1" onchange="saveAiConfig()" /></div>
+          <div><label for="proctorEnabledSelect">Monitor</label><select id="proctorEnabledSelect" onchange="saveConfig()"><option value="true">Enabled</option><option value="false">Disabled</option></select></div>
+          <div><label for="voiceAlertEnabledSelect">Voice Alert</label><select id="voiceAlertEnabledSelect" onchange="saveConfig()"><option value="true">Enabled</option><option value="false">Disabled</option></select></div>
         </div>
       </div>
-    </div>
+    </section>
   </div>
 
   <script>
-    const STORAGE_KEY = 'ai_edu_studio_all_subjects_v1';
-    const PROTECTED_TABS = ['lesson', 'qa'];
-    const SESSION_ID = 'client-' + Math.random().toString(36).slice(2, 8);
-    let bcChannel = null, attachedPhoto = null, lastAlertSpokenAt = 0;
-
-    const defaultData = {
-      aiMode: 'gemini',
-      geminiKey: '',
-      passwordHash: '',
-      isLocked: false,
-      proctorEnabled: true,
-      voiceAlertEnabled: true,
-      alertVoiceLang: 'my-MM',
-      p2pRoom: 'edu-exam-room-1',
-      subject: '',
-      title: '',
-      rawText: '',
-      qa: [],
-      proctorEvents: []
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+    const STORAGE_KEY = 'mm_edu_ai_g4_g12_ui_v3';
+    const SYLLABUS_GUIDES = {
+      'Grade 4 (စတုတ္ထတန်း)': 'မူလတန်းအဆင့် — အခြေခံ ဝေါဟာရ၊ အဓိပ္ပာယ်ရိုးရှင်းမှုနှင့် နေ့စဉ်ဘဝ ဥပမာများ။',
+      'Grade 5 (ပဉ္စမတန်း)': 'မူလတန်းအဆင့် — အဓိက အကြောင်းအရာ ခွဲခြားမှုနှင့် ဖြေရှင်းနည်းများ။',
+      'Grade 6 (ဆဋ္ဌမတန်း)': 'အလယ်တန်းအဆင့် — အဓိပ္ပာယ်ဖွင့်ဆိုချက်၊ အကြောင်းရင်း/အကျိုးဆက်။',
+      'Grade 7 (သတ္တမတန်း)': 'အလယ်တန်းအဆင့် — ခေါင်းစဉ်ခွဲများ နှိုင်းယှဉ်ချက်။',
+      'Grade 8 (အဋ္ဌမတန်း)': 'အလယ်တန်းအဆင့် — စာမေးပွဲမေးခွန်းပုံစံ အခြေခံ။',
+      'Grade 9 (နဝမတန်း)': 'အထက်တန်းအစ — သင်ရိုးသစ် ဝေါဟာရနှင့် ဖော်မြူလာ။',
+      'Grade 10 (ဒသမတန်း)': 'အထက်တန်းအဆင့် — အဓိက သဘောတရားနှင့် ခွဲခြမ်းစိတ်ဖြာမှု။',
+      'Grade 11 (ဧကာဒသမတန်း)': 'အထက်တန်းအဆင့် — အဆင့်မြင့် ဥပမာများနှင့် အသုံးချမှု။',
+      'Grade 12 (ဒွါဒသမတန်း)': 'အဆုံးသတ်အဆင့် — တိကျပြည့်စုံသော ရှင်းလင်းချက်။'
     };
 
-    function simpleHash(str) {
-      let h = 2166136261;
-      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
-      return (h >>> 0).toString(16);
-    }
-    function loadData() {
-      try { const raw = JSON.parse(localStorage.getItem(STORAGE_KEY)); if (raw && typeof raw === 'object') return { ...defaultData, ...raw }; } catch (_) {}
-      return { ...defaultData };
-    }
+    let attachedPhoto = null, flashIndex = 0, flashFlipped = false, lastAlertAt = 0;
+    const defaultData = { grade: 'Grade 4 (စတုတ္ထတန်း)', subject: 'သိပ္ပံ (Science)', chapter: '', rawText: '', geminiKey: '', passwordHash: '', isLocked: false, proctorEnabled: true, voiceAlertEnabled: true, savedFiles: [], flashcards: [], qa: [], proctorEvents: [] };
+    function simpleHash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); }
+    function loadData() { try { const r = JSON.parse(localStorage.getItem(STORAGE_KEY)); if (r && typeof r === 'object') return { ...defaultData, ...r }; } catch (_) {} return { ...defaultData }; }
     let appData = loadData();
-    function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); }
-    function hasPassword() { return Boolean(appData.passwordHash); }
-    function isCurrentlyLocked() { return hasPassword() && Boolean(appData.isLocked); }
-    function setSecStatus(msg) { document.getElementById('securityStatus').textContent = msg; }
-    function setLessonStatus(msg) { document.getElementById('lessonStatus').textContent = msg; }
-
-    function updateLockBadge() {
-      const pill = document.getElementById('lockStatusPill');
-      if (!hasPassword()) { pill.textContent = 'No Password'; pill.className = 'lock-pill'; setSecStatus('Password မသတ်မှတ်ရသေးပါ။'); }
-      else if (isCurrentlyLocked()) { pill.textContent = 'Locked'; pill.className = 'lock-pill locked'; setSecStatus('Lock ချထားပါသည်။ Unlock Password ရိုက်ထည့်ပါ။'); }
-      else { pill.textContent = 'Unlocked'; pill.className = 'lock-pill'; setSecStatus('Password သတ်မှတ်ပြီး Unlocked ဖြစ်ပါသည်။'); }
-    }
-    function requireUnlocked() {
-      if (!isCurrentlyLocked()) return true;
-      switchTab('setting');
-      alert('Lock ချထားပါသည်။ Setting tab ထဲတွင် Unlock လုပ်ပါ။');
-      return false;
-    }
-    function setPassword() {
-      const p1 = document.getElementById('newPasswordInput').value, p2 = document.getElementById('confirmPasswordInput').value;
-      if (!p1 || p1.length < 4) return alert('Password ကို အနည်းဆုံး ၄ လုံး ရိုက်ထည့်ပါ။');
-      if (p1 !== p2) return alert('Password နှစ်ခု မတူညီပါ။');
-      appData.passwordHash = simpleHash(p1); appData.isLocked = true; persist();
-      document.getElementById('newPasswordInput').value = ''; document.getElementById('confirmPasswordInput').value = '';
-      updateLockBadge(); switchTab('test'); alert('Password သတ်မှတ်ပြီး Lock ချပြီးပါပြီ။');
-    }
-    function lockAppNow() { if (!hasPassword()) return alert('အရင် Password သတ်မှတ်ပါ။'); appData.isLocked = true; persist(); updateLockBadge(); switchTab('test'); }
-    function unlockApp() {
-      const inputPass = document.getElementById('unlockPasswordInput').value;
-      if (!hasPassword()) { appData.isLocked = false; persist(); updateLockBadge(); return; }
-      if (simpleHash(inputPass) !== appData.passwordHash) return alert('Password မှားယွင်းနေပါသည။');
-      appData.isLocked = false; persist(); document.getElementById('unlockPasswordInput').value = ''; updateLockBadge(); alert('Unlock အောင်မြင်ပါပြီ။');
-    }
-    function removePassword() {
-      if (!hasPassword()) return alert('Password မရှိပါ။');
-      if (isCurrentlyLocked()) {
-        const currentPass = document.getElementById('unlockPasswordInput').value;
-        if (simpleHash(currentPass) !== appData.passwordHash) return alert('Unlock Password အကွက်ထဲတွင် လက်ရှိ Password ရိုက်ထည့်ပါ။');
-      }
-      appData.passwordHash = ''; appData.isLocked = false; persist(); document.getElementById('unlockPasswordInput').value = ''; updateLockBadge(); alert('Password ဖယ်ရှားပြီးပါပြီ။');
+    function persist() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); return true; }
+      catch (_) { alert('Browser storage ပြည့်သွားပါသည်။ ဖိုင်မှတ်တမ်းအချို့ကို ဖျက်ပြီး ထပ်သိမ်းပါ။'); return false; }
     }
 
-    function saveAiConfig() {
-      if (!requireUnlocked()) return;
-      appData.aiMode = document.getElementById('aiMode').value;
+    function updateSyllabusHint() {
+      const g = appData.grade, s = appData.subject;
+      document.getElementById('gradePill').textContent = `${g.split(' ')[0]} ${g.split(' ')[1]} • ${s.split(' ')[0]}`;
+      document.getElementById('syllabusHintBox').innerHTML = `<strong>Auto Syllabus Profile:</strong> ${g} — ${s}<br/>${SYLLABUS_GUIDES[g] || ''}`;
+    }
+    function onGradeOrSubjectChange() { saveStudyMeta(); updateSyllabusHint(); }
+    function saveStudyMeta() {
+      appData.grade = document.getElementById('gradeSelect').value;
+      appData.subject = document.getElementById('subjectSelect').value;
+      appData.chapter = document.getElementById('chapterInput').value.trim();
+      appData.rawText = document.getElementById('lessonText').value;
+      persist();
+    }
+    function saveConfig() {
       appData.geminiKey = document.getElementById('geminiKey').value.trim();
       appData.proctorEnabled = document.getElementById('proctorEnabledSelect').value === 'true';
       appData.voiceAlertEnabled = document.getElementById('voiceAlertEnabledSelect').value === 'true';
-      appData.alertVoiceLang = document.getElementById('alertVoiceLangSelect').value || 'my-MM';
-      appData.p2pRoom = document.getElementById('p2pRoomInput').value.trim() || 'edu-exam-room-1';
-      persist(); setupP2pChannel(); renderProctorLogs();
+      persist(); renderProctorLogs();
     }
 
-    function saveLessonOnly() {
-      if (!requireUnlocked()) return;
-      appData.subject = document.getElementById('subjectName').value.trim();
-      appData.title = document.getElementById('lessonTitle').value.trim();
-      appData.rawText = document.getElementById('lessonText').value;
-      persist();
-      setLessonStatus('သင်ခန်းစာ သိမ်းဆည်းပြီးပါပြီ။');
+    function addFileToLibrary(name, type, content, pagesInfo = '') {
+      const entry = {
+        id: 'f_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name, type, grade: appData.grade, subject: appData.subject,
+        chapter: appData.chapter || name.replace(/\.(pdf|txt|md)$/i, ''),
+        pagesInfo, savedAt: new Date().toLocaleString(), content: content.slice(0, 120000)
+      };
+      appData.savedFiles = [entry, ...(appData.savedFiles || [])].slice(0, 30);
+      if (persist()) renderSavedFiles();
     }
-    function clearLesson() {
-      if (!requireUnlocked()) return;
-      appData.subject = ''; appData.title = ''; appData.rawText = '';
-      persist(); renderAll(); setLessonStatus('ရှင်းလင်းပြီးပါပြီ။');
+    function saveCurrentAsLibraryFile() {
+      saveStudyMeta();
+      const txt = appData.rawText.trim();
+      if (!txt) return alert('သိမ်းဆည်းရန် စာသား အရင်ထည့်ပါ။');
+      const title = appData.chapter || `${appData.grade.split(' ')[0]}_${appData.subject.split(' ')[0]}_Note`;
+      addFileToLibrary(title, 'NOTE', txt);
+      document.getElementById('studyStatus').textContent = `"${title}" ကို မှတ်တမ်းထဲ သိမ်းပြီးပါပြီ။`;
+    }
+    function loadSavedFile(id) {
+      const f = (appData.savedFiles || []).find(x => x.id === id);
+      if (!f) return;
+      appData.grade = f.grade || appData.grade; appData.subject = f.subject || appData.subject;
+      appData.chapter = f.chapter || f.name; appData.rawText = f.content || '';
+      persist(); renderAll();
+      document.getElementById('studyStatus').textContent = `"${f.name}" ကို ပြန်ဖွင့်ထားပါပြီ။`;
+    }
+    function deleteSavedFile(id) { appData.savedFiles = (appData.savedFiles || []).filter(x => x.id !== id); persist(); renderSavedFiles(); }
+    function clearAllSavedFiles() { appData.savedFiles = []; persist(); renderSavedFiles(); }
+    function renderSavedFiles() {
+      const q = (document.getElementById('fileSearchInput')?.value || '').trim().toLowerCase();
+      const box = document.getElementById('savedFilesList');
+      const files = (appData.savedFiles || []).filter(f => !q || `${f.name} ${f.grade} ${f.subject} ${f.chapter}`.toLowerCase().includes(q));
+      if (!files.length) { box.innerHTML = '<div class="file-meta" style="margin-top:12px;">သိမ်းထားသော ဖိုင်မှတ်တမ်း မရှိသေးပါ။</div>'; return; }
+      box.innerHTML = files.map(f => `
+        <div class="file-item">
+          <div class="file-title">${f.name} <span class="badge">${f.type}</span></div>
+          <div class="file-meta">${f.grade} • ${f.subject}<br/>${f.pagesInfo || `${f.content.length} chars`} • ${f.savedAt}</div>
+          <div class="row" style="margin-top:8px;">
+            <button class="btn btn-blue" style="padding:6px 11px; font-size:12px;" onclick="loadSavedFile('${f.id}')">Load</button>
+            <button class="btn btn-red" style="padding:6px 11px; font-size:12px;" onclick="deleteSavedFile('${f.id}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function handlePdfUpload(e) {
+      const file = e.target.files[0], note = document.getElementById('pdfStatusNote');
+      if (!file) return;
+      if (!window.pdfjsLib) { note.textContent = 'PDF reader library မတက်သေးပါ။'; return; }
+      note.textContent = `"${file.name}" ကို ဖတ်နေပါသည်...`;
+      try {
+        const buf = await file.arrayBuffer(), pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+        const maxPages = Math.min(pdf.numPages, 40), pagesText = [];
+        for (let p = 1; p <= maxPages; p++) {
+          const page = await pdf.getPage(p), content = await page.getTextContent();
+          const line = content.items.map(it => it.str).join(' ').replace(/\s+/g, ' ').trim();
+          if (line) pagesText.push(`--- Page ${p} ---\n${line}`);
+        }
+        const extracted = pagesText.join('\n\n');
+        if (!extracted.trim()) { note.textContent = `"${file.name}" (${pdf.numPages} pages) တွင် စာသားတိုက်ရိုက်မပါပါ (Image PDF ဖြစ်နိုင်သည်)။`; return; }
+        document.getElementById('chapterInput').value = file.name.replace(/\.pdf$/i, '');
+        document.getElementById('lessonText').value = extracted;
+        saveStudyMeta();
+        addFileToLibrary(file.name, 'PDF', extracted, `${maxPages}/${pdf.numPages} pages`);
+        note.textContent = `"${file.name}" ကို မှတ်တမ်းထဲ သိမ်းပြီးပါပြီ (${maxPages}/${pdf.numPages} pages)။`;
+      } catch (err) { note.textContent = `PDF ဖတ်ရာတွင် အမှားအယွင်း: ${err.message}`; }
     }
     function handleFileUpload(e) {
-      if (!requireUnlocked()) { e.target.value = ''; return; }
       const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
       r.onload = () => {
-        document.getElementById('lessonTitle').value = f.name.replace(/\.(txt|md)$/i, '');
-        document.getElementById('lessonText').value = r.result;
-        saveLessonOnly();
-        setLessonStatus(`"${f.name}" ဖိုင်မှ သင်ခန်းစာ သိမ်းဆည်းပြီးပါပြီ။`);
+        document.getElementById('chapterInput').value = f.name.replace(/\.(txt|md)$/i, '');
+        document.getElementById('lessonText').value = r.result; saveStudyMeta();
+        addFileToLibrary(f.name, 'TXT', r.result, `${r.result.length} chars`);
+        document.getElementById('studyStatus').textContent = `"${f.name}" ကို မှတ်တမ်းထဲ သိမ်းပြီးပါပြီ။`;
       };
       r.readAsText(f);
     }
+    function handlePhotoSelected(e) {
+      const file = e.target.files[0], imgEl = document.getElementById('photoPreviewImg'), noteEl = document.getElementById('photoStatusNote');
+      if (!file) { attachedPhoto = null; imgEl.style.display = 'none'; noteEl.textContent = ''; return; }
+      const r = new FileReader();
+      r.onload = () => { attachedPhoto = { name: file.name, mimeType: file.type || 'image/jpeg', base64: String(r.result).split(',')[1] || '' }; imgEl.src = r.result; imgEl.style.display = 'block'; noteEl.textContent = `ဓာတ်ပုံ "${file.name}" အဆင်သင့် ဖြစ်ပါပြီ။`; };
+      r.readAsDataURL(file);
+    }
 
-    async function callGemini(promptText, apiKey, photoObj = null) {
+    async function callGemini(promptText, apiKey, photoObj = null, schema = null) {
       const parts = [{ text: promptText }];
-      if (photoObj && photoObj.base64) {
-        parts.push({ inlineData: { mimeType: photoObj.mimeType || 'image/jpeg', data: photoObj.base64 } });
-      }
+      if (photoObj && photoObj.base64) parts.push({ inlineData: { mimeType: photoObj.mimeType || 'image/jpeg', data: photoObj.base64 } });
+      const body = { contents: [{ parts }] };
+      if (schema) body.generationConfig = { responseMimeType: 'application/json', responseSchema: schema };
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents: [{ parts }] })
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error?.message || 'Gemini API error');
+      if (!res.ok) throw new Error(data.error?.message || 'API Error');
       return data.candidates?.[0]?.content?.parts?.[0]?.text || '';
     }
 
-    async function generateQuestionsFromLesson() {
-      if (!requireUnlocked()) return;
-      saveLessonOnly();
-      const text = appData.rawText.trim();
-      if (!text) return setLessonStatus('သင်ခန်းစာစာသား အရင်ရိုက်ထည့်ပါ။');
-      if (!appData.geminiKey) return setLessonStatus('မေးခွန်း အလိုအလျောက် ထုတ်ရန် Setting tab ထဲတွင် Gemini API Key ထည့်ပါ (သို့မဟုတ် Q & A tab တွင် ကိုယ်တိုင် ရိုက်ထည့်နိုင်ပါသည်)။');
-      const btn = document.getElementById('aiQuizBtn');
-      btn.disabled = true; setLessonStatus('သင်ခန်းစာအလိုက် မေးခွန်းနဲ့ အဖြေ ထုတ်နေပါသည်...');
+    async function runSelfStudy(mode) {
+      saveStudyMeta();
+      const text = appData.rawText.trim().slice(0, 18000), statusEl = document.getElementById('studyStatus'), outEl = document.getElementById('aiStudyOutput');
+      if (!text && !attachedPhoto) return (statusEl.textContent = 'PDF, စာသား သို့မဟုတ် ဓာတ်ပုံ အရင်ထည့်ပါ။');
+      if (!appData.geminiKey) return (statusEl.textContent = 'Setting ထဲတွင် Gemini API Key ထည့်ပါ။');
+      statusEl.textContent = 'စစ်ဆေးနေပါသည်...';
+      const ctx = `Grade: ${appData.grade}\nSubject: ${appData.subject}\nChapter: ${appData.chapter || 'N/A'}\nGuide: ${SYLLABUS_GUIDES[appData.grade] || ''}\nSource Text:\n${text}`;
+      const strict = 'Strict grounding: ONLY use facts explicitly present in the provided source text/image.';
       try {
-        const prompt = `Create 5 clear multiple-choice questions strictly based on the lesson below. Return ONLY valid JSON array with no markdown: [{"q":"...","options":["A","B","C","D"],"answer":0,"explain":"..."}]\nSubject: ${appData.subject || 'General'}\nTopic: ${appData.title || 'Lesson'}\nContent:\n${text.slice(0, 4000)}`;
-        const raw = await callGemini(prompt, appData.geminiKey, null);
-        const cleaned = raw.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
-        const parsed = JSON.parse(cleaned);
-        if (!Array.isArray(parsed) || !parsed.length) throw new Error('Invalid AI format');
-        appData.qa = parsed.map(item => ({
-          q: String(item.q || ''),
-          options: Array.isArray(item.options) && item.options.length === 4 ? item.options.map(String) : ['A', 'B', 'C', 'D'],
-          answer: Number.isInteger(item.answer) && item.answer >= 0 && item.answer <= 3 ? item.answer : 0,
-          explain: String(item.explain || '')
-        }));
-        persist(); renderQA(); renderTest(); renderTutorQuestionSelect();
-        setLessonStatus(`မေးခွန်း ${appData.qa.length} ခု ထုတ်ပြီးပါပြီ။`);
-      } catch (err) {
-        setLessonStatus(`မေးခွန်းထုတ်ရာတွင် အဆင်မပြေပါ (${err.message})။ Q & A tab တွင် ကိုယ်တိုင် ထည့်နိုင်ပါသည်။`);
-      } finally { btn.disabled = false; }
+        if (mode === 'keypoints') outEl.textContent = await callGemini(`${strict}\nExtract only the most important key points in Burmese:\n${ctx}`, appData.geminiKey, attachedPhoto);
+        else if (mode === 'summary') outEl.textContent = await callGemini(`${strict}\nSummarize clearly in Burmese:\n${ctx}`, appData.geminiKey, attachedPhoto);
+        else if (mode === 'flashcards') {
+          const schema = { type: 'ARRAY', items: { type: 'OBJECT', properties: { front: { type: 'STRING' }, back: { type: 'STRING' } }, required: ['front', 'back'] } };
+          const arr = JSON.parse(await callGemini(`${strict}\nCreate up to 6 verified flashcards:\n${ctx}`, appData.geminiKey, attachedPhoto, schema)).filter(x => x.front && x.back);
+          if (!arr.length) throw new Error('Flashcard မထုတ်နိုင်ပါ။');
+          appData.flashcards = arr.map(x => ({ front: x.front.trim(), back: x.back.trim(), mastered: false }));
+          flashIndex = 0; flashFlipped = false; persist(); renderFlashcard(); switchTab('flash');
+        } else if (mode === 'quiz') {
+          const schema = { type: 'ARRAY', items: { type: 'OBJECT', properties: { q: { type: 'STRING' }, options: { type: 'ARRAY', items: { type: 'STRING' } }, answer: { type: 'INTEGER' }, explain: { type: 'STRING' } }, required: ['q', 'options', 'answer', 'explain'] } };
+          const arr = JSON.parse(await callGemini(`${strict}\nCreate up to 5 verified 4-option MCQs (answer 0..3):\n${ctx}`, appData.geminiKey, attachedPhoto, schema)).filter(x => x.q && Array.isArray(x.options) && x.options.length === 4 && Number.isInteger(x.answer) && x.answer >= 0 && x.answer <= 3);
+          if (!arr.length) throw new Error('မေးခွန်း အတည်ပြုချက် မပြည့်စုံပါ။');
+          appData.qa = arr.map(x => ({ q: x.q.trim(), options: x.options.map(o => o.trim()), answer: x.answer, explain: x.explain.trim() }));
+          persist(); renderQA(); renderTest(); switchTab('test');
+        }
+        statusEl.textContent = 'ပြီးစီးပါပြီ။';
+      } catch (err) { statusEl.textContent = `အမှားအယွင်း: ${err.message}`; }
     }
 
-    function addCustomQA() {
-      if (!requireUnlocked()) return;
-      const q = document.getElementById('qInput').value.trim();
-      const options = ['a0', 'a1', 'a2', 'a3'].map(id => document.getElementById(id).value.trim());
-      const answer = Number(document.getElementById('correctAns').value);
-      const explain = document.getElementById('ansExplain').value.trim();
-      if (!q || options.some(o => !o)) return alert('မေးခွန်း နှင့် Option A–D အားလုံး ဖြည့်ပါ။');
-      appData.qa.push({ q, options, answer, explain });
-      persist();
-      document.getElementById('qInput').value = '';
-      ['a0', 'a1', 'a2', 'a3', 'ansExplain'].forEach(id => document.getElementById(id).value = '');
-      renderQA(); renderTest(); renderTutorQuestionSelect();
-      alert('Q&A သိမ်းဆည်းပြီးပါပြီ။');
+    function renderFlashcard() {
+      const cards = appData.flashcards || [], meta = document.getElementById('flashMeta'), side = document.getElementById('flashSide'), text = document.getElementById('flashText'), box = document.getElementById('flashBox');
+      if (!cards.length) { meta.textContent = 'Card 0 / 0'; side.textContent = 'EMPTY'; text.textContent = 'Flashcard မရှိသေးပါ။'; box.classList.remove('flipped'); return; }
+      if (flashIndex >= cards.length) flashIndex = 0;
+      const c = cards[flashIndex];
+      meta.textContent = `Card ${flashIndex + 1} / ${cards.length} • ${c.mastered ? 'Mastered' : 'Learning'}`;
+      side.textContent = flashFlipped ? 'BACK (အဖြေ)' : 'FRONT (မေးခွန်း)';
+      text.textContent = flashFlipped ? c.back : c.front;
+      box.classList.toggle('flipped', flashFlipped);
     }
-    function clearAllQA() {
-      if (!requireUnlocked()) return;
-      appData.qa = []; persist(); renderQA(); renderTest(); renderTutorQuestionSelect();
-    }
+    function flipFlashcard() { if (appData.flashcards.length) { flashFlipped = !flashFlipped; renderFlashcard(); } }
+    function nextFlashcard() { if (appData.flashcards.length) { flashIndex = (flashIndex + 1) % appData.flashcards.length; flashFlipped = false; renderFlashcard(); } }
+    function prevFlashcard() { if (appData.flashcards.length) { flashIndex = (flashIndex - 1 + appData.flashcards.length) % appData.flashcards.length; flashFlipped = false; renderFlashcard(); } }
+    function markFlashcard(ok) { if (appData.flashcards.length) { appData.flashcards[flashIndex].mastered = ok; persist(); nextFlashcard(); } }
+    function addManualFlashcard() { const f = document.getElementById('fcFront').value.trim(), b = document.getElementById('fcBack').value.trim(); if (!f || !b) return; appData.flashcards.push({ front: f, back: b, mastered: false }); persist(); document.getElementById('fcFront').value = ''; document.getElementById('fcBack').value = ''; renderFlashcard(); }
+    function clearFlashcards() { appData.flashcards = []; persist(); renderFlashcard(); }
 
-    function renderQA() {
-      const box = document.getElementById('qaListContainer');
-      if (!appData.qa.length) {
-        box.innerHTML = '<div class="card">မေးခွန်း မရှိသေးပါ။ အပေါ်တွင် မေးခွန်းနဲ့ အဖြေမှန် ထည့်သွင်းနိုင်ပါသည်။</div>';
-        return;
-      }
-      box.innerHTML = appData.qa.map((item, idx) => `
-        <div class="card">
-          <div class="badge">Q${idx + 1} • ANSWER: ${String.fromCharCode(65 + item.answer)}</div>
-          <div style="font-weight:bold; margin-bottom:4px;">${item.q}</div>
-          <div style="font-size:13px; color:#cbd5e1;">${item.options.map((o, i) => `${String.fromCharCode(65 + i)}. ${o}`).join(' | ')}</div>
-          ${item.explain ? `<div style="font-size:12px; color:#93c5fd; margin-top:6px;">ရှင်းလငးချက်: ${item.explain}</div>` : ''}
-        </div>
-      `).join('');
-    }
+    function stopSpeaking() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
+    function speakText(t, l = 'my-MM') { if ('speechSynthesis' in window && t) { try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = l; window.speechSynthesis.speak(u); } catch (_) {} } }
+    function speakAiOutput() { speakText(document.getElementById('aiStudyOutput').textContent.slice(0, 1000), document.getElementById('voiceLangSelect').value); }
+    function startVoiceQuestion() { const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return; const r = new SR(); r.lang = document.getElementById('voiceLangSelect').value || 'my-MM'; r.onresult = (e) => { document.getElementById('lessonText').value = e.results?.[0]?.[0]?.transcript || ''; saveStudyMeta(); runSelfStudy('keypoints'); }; r.start(); }
 
-    function renderTest() {
-      const box = document.getElementById('testContainer');
-      if (!appData.qa.length) {
-        box.innerHTML = '<div class="card">စာမေးပွဲ မေးခွန်း မရှိသေးပါ။ Q & A tab တွင် မေးခွန်း ထည့်ပါ။</div>';
-        return;
-      }
-      box.innerHTML = appData.qa.map((item, idx) => `
-        <div class="card">
-          <div style="font-weight:bold; margin-bottom:8px;">${idx + 1}. ${item.q}</div>
-          ${item.options.map((opt, oIdx) => `<label class="opt"><input type="radio" name="q_item_${idx}" value="${oIdx}" />${String.fromCharCode(65 + oIdx)}. ${opt}</label>`).join('')}
-        </div>
-      `).join('');
-    }
-
+    function addCustomQA() { const q = document.getElementById('qInput').value.trim(), o = ['a0','a1','a2','a3'].map(id => document.getElementById(id).value.trim()); if (!q || o.some(x => !x)) return; appData.qa.push({ q, options: o, answer: Number(document.getElementById('correctAns').value), explain: document.getElementById('ansExplain').value.trim() }); persist(); renderQA(); renderTest(); }
+    function clearAllQA() { appData.qa = []; persist(); renderQA(); renderTest(); }
+    function renderQA() { document.getElementById('qaListContainer').innerHTML = appData.qa.length ? appData.qa.map((x, i) => `<div class="card"><div class="badge">Q${i+1} • ${String.fromCharCode(65+x.answer)}</div><div style="margin-top:8px;">${x.q}</div></div>`).join('') : '<div class="card">မေးခွန်း မရှိသေးပါ။</div>'; }
+    function renderTest() { document.getElementById('testContainer').innerHTML = appData.qa.length ? appData.qa.map((x, i) => `<div class="card"><div style="font-weight:700; margin-bottom:6px;">${i+1}. ${x.q}</div>${x.options.map((o, j) => `<label class="opt"><input type="radio" name="q_${i}" value="${j}" />${String.fromCharCode(65+j)}. ${o}</label>`).join('')}</div>`).join('') : '<div class="card">စာမေးပွဲ မေးခွန်း မရှိသေးပါ။</div>'; }
     function submitTestResult() {
-      if (!appData.qa.length) return alert('မေးခွန်း မရှိသေးပါ။');
+      if (!appData.qa.length) return;
       let score = 0;
-      const html = appData.qa.map((item, idx) => {
-        const picked = document.querySelector(`input[name="q_item_${idx}"]:checked`);
-        const userAns = picked ? Number(picked.value) : -1;
-        const ok = userAns === item.answer;
-        if (ok) score++;
-        return `<div class="review-item ${ok ? 'right' : 'wrong'}">
-          <div><strong>${idx + 1}. ${item.q}</strong></div>
-          <div>သင့်အဖြေ: ${userAns >= 0 ? `${String.fromCharCode(65 + userAns)}. ${item.options[userAns]}` : 'မဖြေရသေးပါ'}</div>
-          ${!ok ? `<div>အဖြေမှန်: ${String.fromCharCode(65 + item.answer)}. ${item.options[item.answer]}</div>` : ''}
-          ${item.explain ? `<div style="margin-top:4px;">ရှင်းလင်းချက်: ${item.explain}</div>` : ''}
-        </div>`;
-      }).join('');
-      const total = appData.qa.length;
-      const pct = Math.round((score / total) * 100);
-      document.getElementById('resultScore').textContent = `Result: ${score} / ${total} (${pct}%)`;
-      document.getElementById('resultFeedback').textContent = pct >= 80 ? 'အလွန်ကောင်းမွန်ပါသည်။' : pct >= 50 ? 'အောင်မြင်ပါသည်။' : 'ပြန်လည်လေ့လာပါ။';
-      document.getElementById('integritySummary').innerHTML = `<strong>Proctor Integrity Score:</strong> ${getIntegrityScore()}%`;
+      const html = appData.qa.map((x, i) => { const p = document.querySelector(`input[name="q_${i}"]:checked`), u = p ? Number(p.value) : -1, ok = u === x.answer; if (ok) score++; return `<div class="review-item ${ok?'right':'wrong'}"><strong>${i+1}. ${x.q}</strong><div>သင့်အဖြေ: ${u>=0?x.options[u]:'မဖြေရသေးပါ'}</div>${!ok?`<div>အဖြေမှန်: ${x.options[x.answer]}</div>`:''}</div>`; }).join('');
+      document.getElementById('resultScore').textContent = `Result: ${score} / ${appData.qa.length}`;
       document.getElementById('resultBreakdown').innerHTML = html;
       document.getElementById('resultPanel').style.display = 'block';
     }
 
-    function renderTutorQuestionSelect() {
-      const sel = document.getElementById('tutorQSelect');
-      sel.innerHTML = appData.qa.length
-        ? appData.qa.map((item, i) => `<option value="${i}">Q${i + 1}: ${item.q}</option>`).join('')
-        : '<option value="">(မေးခွန်းမရွေးဘဲ သီးခြားမေးနိုင်ပါသည်)</option>';
-    }
-
-    async function explainQuestionAsTeacher() {
-      const idx = Number(document.getElementById('tutorQSelect').value);
-      const item = appData.qa[idx];
-      if (!item) return alert('မေးခွန်း တစ်ခု ရွေးချယ်ပါ။');
-      const outEl = document.getElementById('teacherTutorOutput');
-      const btn = document.getElementById('explainBtn');
-      btn.disabled = true; outEl.textContent = 'ဆရာ AI ရှင်းပြနေပါသည်...';
-      try {
-        if (appData.aiMode === 'gemini' && appData.geminiKey) {
-          const prompt = `Explain this question clearly like a helpful teacher in Burmese:\nSubject: ${appData.subject || 'General'}\nLesson context: ${appData.rawText.slice(0, 1500)}\nQuestion: ${item.q}\nCorrect Answer: ${item.options[item.answer]}\nExplanation: ${item.explain || ''}`;
-          outEl.textContent = await callGemini(prompt, appData.geminiKey, attachedPhoto);
-        } else {
-          outEl.textContent = `မေးခွန်း: ${item.q}\nအဖြေမှန်: (${String.fromCharCode(65 + item.answer)}) ${item.options[item.answer]}\nရှင်းလင်းချက်: ${item.explain || 'သင်ခန်းစာအချက်အလက်အရ မှန်ကန်သော အဖြေဖြစ်ပါသည်။'}`;
-        }
-      } catch (err) {
-        outEl.textContent = `အဖြေမှန်: (${String.fromCharCode(65 + item.answer)}) ${item.options[item.answer]}\nရှင်းလင်းချက်: ${item.explain || ''}`;
-      } finally { btn.disabled = false; }
-    }
-
-    async function askTeacherFollowup() {
-      const question = document.getElementById('studentFollowupInput').value.trim();
-      if (!question && !attachedPhoto) return alert('မေးခွန်း ရိုက်ထည့်ပါ သို့မဟုတ် ဓာတ်ပုံ ရွေးချယ်ပါ။');
-      const outEl = document.getElementById('teacherTutorOutput');
-      const btn = document.getElementById('askTutorBtn');
-      btn.disabled = true; outEl.textContent = 'ဆရာ AI ဖြေကြားနေပါသည်...';
-      try {
-        if (appData.aiMode === 'gemini' && appData.geminiKey) {
-          const prompt = `Answer accurately as a teacher in Burmese (include English terms when helpful):\nSubject: ${appData.subject || 'General'}\nTopic: ${appData.title || 'Lesson'}\nLesson Text: ${appData.rawText.slice(0, 2000)}\nUser Question: ${question || 'Please explain this image.'}`;
-          outEl.textContent = await callGemini(prompt, appData.geminiKey, attachedPhoto);
-        } else {
-          const matchLine = (appData.rawText || '').split(/\r?\n/).find(l => question && l.toLowerCase().includes(question.toLowerCase().slice(0, 12)));
-          outEl.textContent = matchLine
-            ? `သင်ခန်းစာထဲမှ တွေ့ရှိချက်:\n${matchLine}`
-            : 'Gemini API Key ထည့်သွင်းထားပါက ဘာသာစုံ မေးခွန်းနဲ့ ဓာတ်ပုံများကို ပိုမိုတိကျစွာ ဖြေကြားပေးနိုင်ပါသည်။';
-        }
-      } catch (err) {
-        outEl.textContent = `အမှားအယွင်း ရှိခဲ့ပါသည်: ${err.message}`;
-      } finally { btn.disabled = false; }
-    }
-
-    function stopSpeaking() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
-    function speakText(text, langCode = 'my-MM', force = false) {
-      if (!('speechSynthesis' in window) || !text) return;
-      if (!force && !appData.voiceAlertEnabled) return;
-      try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = langCode;
-        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-        const matched = voices.find(v => (v.lang || '').toLowerCase().startsWith(langCode.split('-')[0].toLowerCase()));
-        if (matched) utter.voice = matched;
-        window.speechSynthesis.speak(utter);
-      } catch (_) {}
-    }
-    function speakCurrentTutorOutput() {
-      speakText((document.getElementById('teacherTutorOutput').textContent || '').slice(0, 1200), document.getElementById('voiceLangSelect').value || 'my-MM', true);
-    }
-    function startVoiceQuestion() {
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      const statusEl = document.getElementById('micStatusText');
-      if (!SpeechRec) return (statusEl.textContent = 'ဤ browser တွင် အသံဖမ်းစနစ် မပါဝင်ပါ။');
-      const lang = document.getElementById('voiceLangSelect').value || 'my-MM';
-      const rec = new SpeechRec();
-      rec.lang = lang; rec.interimResults = false; rec.maxAlternatives = 1;
-      statusEl.textContent = lang.startsWith('my') ? 'မြန်မာအသံဖြင့် နားထောင်နေပါသည်...' : 'Listening in English...';
-      rec.onresult = (e) => {
-        const t = e.results?.[0]?.[0]?.transcript || '';
-        document.getElementById('studentFollowupInput').value = t;
-        statusEl.textContent = `ကြားသိရသော အသံ: "${t}"`;
-        if (t.trim()) askTeacherFollowup();
-      };
-      rec.onerror = (e) => { statusEl.textContent = `အသံဖမ်းမရပါ (${e.error || 'error'})။`; };
-      rec.start();
-    }
-
-    function handlePhotoSelected(event) {
-      const file = event.target.files[0];
-      const imgEl = document.getElementById('photoPreviewImg');
-      const noteEl = document.getElementById('photoStatusNote');
-      if (!file) { attachedPhoto = null; imgEl.style.display = 'none'; noteEl.textContent = ''; return; }
-      const reader = new FileReader();
-      reader.onload = () => {
-        attachedPhoto = { name: file.name, mimeType: file.type || 'image/jpeg', base64: String(reader.result).split(',')[1] || '' };
-        imgEl.src = reader.result; imgEl.style.display = 'block';
-        noteEl.textContent = `ဓာတ်ပုံ "${file.name}" ရွေးချယ်ပြီးပါပြီ။`;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function triggerVoiceAlert(category) {
-      if (!appData.voiceAlertEnabled || !appData.proctorEnabled) return;
-      const now = Date.now(); if (now - lastAlertSpokenAt < 2500) return; lastAlertSpokenAt = now;
-      const lang = appData.alertVoiceLang || 'my-MM';
-      speakText(lang.startsWith('en') ? `Warning! Exam alert detected: ${category}.` : `သတိပေးချက်! စာဖြေစဉ် ${category} လှုပ်ရှားမှုကို စစ်ဆေးတွေ့ရှိပါသည်။`, lang, true);
-    }
+    function triggerVoiceAlert(cat) { if (!appData.voiceAlertEnabled || !appData.proctorEnabled) return; const now = Date.now(); if (now - lastAlertAt < 2500) return; lastAlertAt = now; speakText(`သတိပေးချက်! ${cat}`, 'my-MM'); }
     function testVoiceAlertNow() { triggerVoiceAlert('Test Voice Alert'); }
-    function recordProctorEvent(category, detail, isAlert = true, penalty = 10) {
-      if (!appData.proctorEnabled) return;
-      appData.proctorEvents = [...(appData.proctorEvents || []), { time: new Date().toLocaleTimeString(), category, detail, isAlert, penalty: isAlert ? penalty : 0 }].slice(-50);
-      persist(); renderProctorLogs(); if (isAlert) triggerVoiceAlert(category);
-    }
-    function getIntegrityScore() { return Math.max(0, 100 - (appData.proctorEvents || []).reduce((s, e) => s + (e.penalty || 0), 0)); }
-    function renderProctorLogs() {
-      const score = getIntegrityScore(), alertsCount = (appData.proctorEvents || []).filter(e => e.isAlert).length, pill = document.getElementById('proctorStatusPill');
-      if (!appData.proctorEnabled) { pill.textContent = 'Proctor: Off'; pill.className = 'proctor-pill'; }
-      else if (alertsCount > 0) { pill.textContent = `Proctor: ${alertsCount} Alert (${score}%)`; pill.className = 'proctor-pill alert'; }
-      else { pill.textContent = `Proctor: Clean (${score}%)`; pill.className = 'proctor-pill'; }
-      const box = document.getElementById('proctorLiveLog'), events = appData.proctorEvents || [];
-      box.innerHTML = events.length ? [...events].reverse().map(ev => `<div class="log-item ${ev.isAlert ? '' : 'info'}">[${ev.time}] <strong>${ev.category}:</strong> ${ev.detail}</div>`).join('') : '<div class="log-item info">No suspicious activity detected yet.</div>';
-    }
+    function recordProctor(cat, detail) { if (!appData.proctorEnabled) return; appData.proctorEvents = [...appData.proctorEvents, { time: new Date().toLocaleTimeString(), cat, detail }].slice(-30); persist(); renderProctorLogs(); triggerVoiceAlert(cat); }
+    function renderProctorLogs() { const box = document.getElementById('proctorLiveLog'); box.innerHTML = appData.proctorEvents.length ? [...appData.proctorEvents].reverse().map(e => `<div class="log-item">[${e.time}] ${e.cat}: ${e.detail}</div>`).join('') : '<div class="log-item info">Ready.</div>'; }
     function clearProctorLogs() { appData.proctorEvents = []; persist(); renderProctorLogs(); }
-    function setupP2pChannel() {
-      try { if (bcChannel) bcChannel.close(); if ('BroadcastChannel' in window) { bcChannel = new BroadcastChannel(appData.p2pRoom || 'edu-exam-room-1'); bcChannel.onmessage = (m) => { const p = m.data || {}; if (p.sender !== SESSION_ID) recordProctorEvent('P2P / Peer Sync', `Peer (${p.sender || 'unknown'}) sent "${p.type || 'message'}"`, true, 15); }; } } catch (_) {}
-    }
-    function sendP2pPingTest() { if (bcChannel) bcChannel.postMessage({ sender: SESSION_ID, type: 'peer_answer_check', ts: Date.now() }); recordProctorEvent('P2P Signal Test', `Broadcast signal sent on channel "${appData.p2pRoom}"`, false, 0); }
+    document.addEventListener('visibilitychange', () => { if (document.hidden && document.getElementById('panel-test').classList.contains('active')) recordProctor('Tab Switch', 'Left exam screen'); });
 
-    document.addEventListener('visibilitychange', () => { if (document.hidden && document.getElementById('panel-test').classList.contains('active')) recordProctorEvent('Tab / App Switch', 'User left the test screen', true, 15); });
-    window.addEventListener('blur', () => { if (document.getElementById('panel-test').classList.contains('active')) recordProctorEvent('Window Blur', 'Test window lost focus', true, 10); });
-    document.addEventListener('copy', () => { if (document.getElementById('panel-test').classList.contains('active')) recordProctorEvent('Copy Attempt', 'Copied text during test', true, 10); });
-    document.addEventListener('paste', () => { if (document.getElementById('panel-test').classList.contains('active')) recordProctorEvent('Paste Attempt', 'Pasted external text during test', true, 15); });
-    document.addEventListener('contextmenu', () => { if (document.getElementById('panel-test').classList.contains('active')) recordProctorEvent('Context Menu', 'Context menu opened during test', true, 5); });
-
-    function switchTab(tab) {
-      if (isCurrentlyLocked() && PROTECTED_TABS.includes(tab)) { switchTab('setting'); return alert('Lock ချထားပါသည်။ Setting တွင် Unlock လုပ်ပါ။'); }
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      document.getElementById(`panel-${tab}`).classList.add('active');
-    }
-
+    function setPassword() { const p1 = document.getElementById('newPasswordInput').value, p2 = document.getElementById('confirmPasswordInput').value; if (!p1 || p1.length < 4 || p1 !== p2) return; appData.passwordHash = simpleHash(p1); appData.isLocked = true; persist(); updateLock(); switchTab('test'); }
+    function lockAppNow() { if (appData.passwordHash) { appData.isLocked = true; persist(); updateLock(); switchTab('test'); } }
+    function unlockApp() { if (simpleHash(document.getElementById('unlockPasswordInput').value) === appData.passwordHash) { appData.isLocked = false; persist(); updateLock(); } }
+    function removePassword() { appData.passwordHash = ''; appData.isLocked = false; persist(); updateLock(); }
+    function updateLock() { const p = document.getElementById('lockPill'); p.textContent = !appData.passwordHash ? 'No Password' : appData.isLocked ? 'Locked' : 'Unlocked'; p.className = appData.isLocked ? 'pill locked' : 'pill'; }
+    function switchTab(tab) { if (appData.passwordHash && appData.isLocked && ['study','flash','qa'].includes(tab)) { switchTab('setting'); return; } document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab)); document.querySelectorAll('.panel').forEach(p => p.classList.remove('active')); document.getElementById(`panel-${tab}`).classList.add('active'); }
     function renderAll() {
-      document.getElementById('aiMode').value = appData.aiMode || 'gemini';
-      document.getElementById('geminiKey').value = appData.geminiKey || '';
-      document.getElementById('proctorEnabledSelect').value = String(appData.proctorEnabled !== false);
-      document.getElementById('voiceAlertEnabledSelect').value = String(appData.voiceAlertEnabled !== false);
-      document.getElementById('alertVoiceLangSelect').value = appData.alertVoiceLang || 'my-MM';
-      document.getElementById('p2pRoomInput').value = appData.p2pRoom || 'edu-exam-room-1';
-      document.getElementById('subjectName').value = appData.subject || '';
-      document.getElementById('lessonTitle').value = appData.title || '';
-      document.getElementById('lessonText').value = appData.rawText || '';
-      renderQA(); renderTest(); renderTutorQuestionSelect(); renderProctorLogs(); updateLockBadge();
-      if (isCurrentlyLocked()) switchTab('test');
+      document.getElementById('gradeSelect').value = appData.grade; document.getElementById('subjectSelect').value = appData.subject;
+      document.getElementById('chapterInput').value = appData.chapter || ''; document.getElementById('lessonText').value = appData.rawText || '';
+      document.getElementById('geminiKey').value = appData.geminiKey || ''; document.getElementById('proctorEnabledSelect').value = String(appData.proctorEnabled);
+      document.getElementById('voiceAlertEnabledSelect').value = String(appData.voiceAlertEnabled);
+      updateSyllabusHint(); renderSavedFiles(); renderFlashcard(); renderQA(); renderTest(); renderProctorLogs(); updateLock();
+      if (appData.passwordHash && appData.isLocked) switchTab('test');
     }
-    setupP2pChannel(); renderAll();
+    renderAll();
   </script>
 </body>
 </html>
+EOF
