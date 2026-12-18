@@ -4,190 +4,110 @@ cat << 'EOF' > /sdcard/Download/index.html
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Myanmar Edu AI Studio — Grade 4 to 12</title>
+  <title>Myanmar Edu AI Studio — Auto Chapters</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
-      --bg-0: #060b16;
-      --bg-1: #0b1324;
-      --surface: rgba(15, 23, 42, 0.82);
-      --surface-2: rgba(2, 6, 23, 0.78);
-      --border: rgba(148, 163, 184, 0.18);
-      --border-strong: rgba(99, 102, 241, 0.45);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #3b82f6;
-      --accent-2: #8b5cf6;
-      --cyan: #06b6d4;
-      --green: #10b981;
-      --amber: #f59e0b;
-      --red: #ef4444;
-      --radius-xl: 20px;
-      --radius-lg: 14px;
-      --radius-md: 10px;
+      --bg-0: #060b16; --bg-1: #0b1324; --surface: rgba(15, 23, 42, 0.84);
+      --surface-2: rgba(2, 6, 23, 0.8); --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(99, 102, 241, 0.5); --text: #f8fafc; --muted: #94a3b8;
+      --accent: #3b82f6; --accent-2: #8b5cf6; --cyan: #06b6d4;
+      --radius-xl: 20px; --radius-lg: 14px; --radius-md: 10px;
       --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
-
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; min-height: 100%; }
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text);
       background-color: var(--bg-0);
       background-image:
         radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.22), transparent 36%),
         radial-gradient(circle at 88% 14%, rgba(139, 92, 246, 0.20), transparent 38%),
         radial-gradient(circle at 50% 100%, rgba(6, 182, 212, 0.14), transparent 45%),
         linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 100%);
-      position: relative;
       overflow-x: hidden;
     }
-
-    /* Subtle architectural dot grid */
     body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
       background-image: radial-gradient(rgba(148, 163, 184, 0.13) 1px, transparent 1px);
       background-size: 24px 24px;
       mask-image: linear-gradient(to bottom, rgba(0,0,0,0.65), rgba(0,0,0,0.12));
     }
-
-    .app-shell {
-      position: relative;
-      z-index: 1;
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 18px 16px 40px;
-    }
-
-    /* Sticky Glass Header */
+    .app-shell { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 18px 16px 40px; }
     .hero-header {
-      position: sticky;
-      top: 10px;
-      z-index: 30;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      padding: 16px 20px;
-      border-radius: var(--radius-xl);
-      background: rgba(10, 17, 34, 0.78);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
+      position: sticky; top: 10px; z-index: 30; display: flex; justify-content: space-between; align-items: center;
+      gap: 14px; flex-wrap: wrap; padding: 15px 20px; border-radius: var(--radius-xl);
+      background: rgba(10, 17, 34, 0.8); backdrop-filter: blur(16px); border: 1px solid var(--border);
+      box-shadow: var(--shadow); margin-bottom: 16px;
     }
-
     .brand-group { display: flex; align-items: center; gap: 14px; }
     .brand-mark {
-      width: 46px; height: 46px; border-radius: 14px;
-      display: grid; place-items: center;
+      width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
       font-weight: 800; font-size: 18px; color: #fff;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
-      flex-shrink: 0;
     }
-    h1 { margin: 0; font-size: clamp(18px, 2.4vw, 24px); letter-spacing: -0.02em; }
+    h1 { margin: 0; font-size: clamp(18px, 2.4vw, 24px); }
     .sub { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
-
     .status-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .pill {
       padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      background: rgba(16, 185, 129, 0.12); color: #6ee7b7;
-      white-space: nowrap;
+      border: 1px solid rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.12); color: #6ee7b7;
     }
     .pill.info { border-color: rgba(59, 130, 246, 0.4); background: rgba(59, 130, 246, 0.14); color: #93c5fd; }
     .pill.locked, .pill.alert { border-color: rgba(239, 68, 68, 0.55); background: rgba(127, 29, 29, 0.35); color: #fca5a5; }
-
-    /* Navigation Tabs */
     .tabs {
-      display: flex; gap: 8px; flex-wrap: wrap;
-      padding: 7px; border-radius: var(--radius-lg);
-      background: rgba(10, 17, 34, 0.72);
-      border: 1px solid var(--border);
-      margin-bottom: 18px;
+      display: flex; gap: 8px; flex-wrap: wrap; padding: 7px; border-radius: var(--radius-lg);
+      background: rgba(10, 17, 34, 0.74); border: 1px solid var(--border); margin-bottom: 18px;
     }
     .tab-btn {
-      flex: 1; min-width: 118px;
-      padding: 10px 14px; border-radius: var(--radius-md);
-      border: 1px solid transparent; background: transparent;
-      color: var(--muted); font-size: 13px; font-weight: 700;
-      cursor: pointer; transition: all 0.18s ease;
+      flex: 1; min-width: 118px; padding: 10px 14px; border-radius: var(--radius-md);
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
-    .tab-btn.active {
-      color: #fff;
-      background: linear-gradient(135deg, rgba(59,130,246,0.95), rgba(139,92,246,0.9));
-      border-color: rgba(255,255,255,0.16);
-      box-shadow: 0 8px 20px rgba(59,130,246,0.28);
-    }
-
-    .panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-btn.active { color: #fff; background: linear-gradient(135deg, rgba(59,130,246,0.95), rgba(139,92,246,0.9)); }
+    .panel { display: none; }
     .panel.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* Layout Grids */
     .study-layout { display: grid; grid-template-columns: 1.45fr 0.95fr; gap: 16px; align-items: start; }
     .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-
-    /* Cards & Inputs */
     .card {
-      background: var(--surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      background: var(--surface); backdrop-filter: blur(12px); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 18px; margin-bottom: 14px;
     }
     .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-
     .badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.03em;
-      background: rgba(59, 130, 246, 0.18); color: #bfdbfe; border: 1px solid rgba(59, 130, 246, 0.35);
+      display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; background: rgba(59, 130, 246, 0.18); color: #bfdbfe;
+      border: 1px solid rgba(59, 130, 246, 0.35);
     }
     .badge.ai { background: rgba(139, 92, 246, 0.2); color: #ede9fe; border-color: rgba(139, 92, 246, 0.4); }
     .badge.ok { background: rgba(16, 185, 129, 0.18); color: #a7f3d0; border-color: rgba(16, 185, 129, 0.38); }
     .badge.warn { background: rgba(239, 68, 68, 0.18); color: #fecaca; border-color: rgba(239, 68, 68, 0.4); }
-
     label { display: block; font-size: 12.5px; font-weight: 600; color: #cbd5e1; margin: 10px 0 5px; }
     input[type="text"], input[type="password"], input[type="file"], textarea, select {
       width: 100%; padding: 11px 13px; border-radius: var(--radius-md);
-      border: 1px solid var(--border); background: var(--surface-2);
-      color: var(--text); font-size: 14px; font-family: inherit;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    input:focus, textarea:focus, select:focus {
-      outline: none; border-color: var(--border-strong);
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 14px; font-family: inherit;
     }
     textarea { min-height: 150px; line-height: 1.65; resize: vertical; }
-
     .syllabus-banner {
       margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-md);
       background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(6,182,212,0.08));
-      border: 1px solid rgba(59, 130, 246, 0.25);
-      font-size: 12.5px; color: #cbd5e1; line-height: 1.55;
+      border: 1px solid rgba(59, 130, 246, 0.25); font-size: 12.5px; color: #cbd5e1; line-height: 1.55;
     }
-
-    /* Buttons */
+    .chapter-box {
+      margin-top: 12px; padding: 12px; border-radius: var(--radius-md);
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .chapter-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .chap-btn {
+      padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      border: 1px solid var(--border); background: rgba(30, 41, 59, 0.85); color: #e2e8f0; cursor: pointer;
+    }
+    .chap-btn.active {
+      background: linear-gradient(135deg, #10b981, #059669); color: #032218; border-color: transparent;
+    }
     .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
-    .btn {
-      padding: 10px 14px; border: none; border-radius: var(--radius-md);
-      font-weight: 700; font-size: 13px; cursor: pointer;
-      transition: transform 0.12s ease, filter 0.15s ease;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn:hover { filter: brightness(1.08); }
+    .btn { padding: 10px 14px; border: none; border-radius: var(--radius-md); font-weight: 700; font-size: 13px; cursor: pointer; }
     .btn-green { background: linear-gradient(135deg, #10b981, #059669); color: #032218; }
     .btn-purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; }
     .btn-blue { background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff; }
@@ -195,80 +115,38 @@ cat << 'EOF' > /sdcard/Download/index.html
     .btn-teal { background: linear-gradient(135deg, #14b8a6, #0d9488); color: #042825; }
     .btn-red { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; }
     .btn-ghost { background: rgba(30, 41, 59, 0.85); color: #e2e8f0; border: 1px solid var(--border); }
-
     .status-note { font-size: 12.5px; color: #93c5fd; margin-top: 9px; line-height: 1.55; }
     .photo-preview { max-width: 100%; max-height: 240px; border-radius: var(--radius-md); border: 1px solid var(--border); margin-top: 10px; display: none; }
-
     .ai-output {
       margin-top: 12px; padding: 15px 16px; border-radius: var(--radius-md);
-      background: rgba(15, 23, 42, 0.92);
-      border-left: 4px solid var(--cyan);
-      border-top: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.92); border-left: 4px solid var(--cyan);
+      border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
       font-size: 14px; line-height: 1.75; color: #e2e8f0; white-space: pre-line;
     }
-
-    /* Saved Files Library */
     .library-sticky { position: sticky; top: 104px; max-height: calc(100vh - 130px); overflow-y: auto; }
-    .file-item {
-      padding: 12px; border-radius: var(--radius-md);
-      background: var(--surface-2); border: 1px solid var(--border);
-      margin-top: 10px; transition: border-color 0.15s ease;
-    }
-    .file-item:hover { border-color: var(--border-strong); }
+    .file-item { padding: 12px; border-radius: var(--radius-md); background: var(--surface-2); border: 1px solid var(--border); margin-top: 10px; }
     .file-title { font-weight: 700; font-size: 13.5px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .file-meta { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
-
-    /* Flashcards */
-    .flash-stage { perspective: 1000px; }
     .flash-box {
       min-height: 220px; padding: 28px 22px; border-radius: var(--radius-xl);
       background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98));
-      border: 1px solid rgba(99, 102, 241, 0.45);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 18px 36px rgba(0,0,0,0.35);
-      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
-      cursor: pointer; transition: transform 0.25s ease, border-color 0.2s ease;
+      border: 1px solid rgba(99, 102, 241, 0.45); display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center; cursor: pointer;
     }
-    .flash-box.flipped { border-color: rgba(16, 185, 129, 0.55); transform: rotateY(4deg); }
+    .flash-box.flipped { border-color: rgba(16, 185, 129, 0.55); }
     .flash-side { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: #93c5fd; margin-bottom: 10px; }
     .flash-text { font-size: clamp(17px, 2.2vw, 22px); line-height: 1.65; font-weight: 700; }
-
-    /* Quiz & Result */
-    .opt {
-      display: flex; align-items: center; gap: 10px;
-      padding: 11px 13px; margin: 7px 0; border-radius: var(--radius-md);
-      background: var(--surface-2); border: 1px solid var(--border); cursor: pointer; font-size: 14px;
-    }
-    .opt:hover { border-color: var(--border-strong); }
+    .opt { display: flex; align-items: center; gap: 10px; padding: 11px 13px; margin: 7px 0; border-radius: var(--radius-md); background: var(--surface-2); border: 1px solid var(--border); cursor: pointer; font-size: 14px; }
     .result-box { margin-top: 14px; padding: 16px; border-radius: var(--radius-lg); background: var(--surface-2); border: 1px solid var(--border); display: none; }
     .score { font-size: 22px; font-weight: 800; color: #6ee7b7; margin-bottom: 6px; }
     .review-item { padding: 12px; border-radius: var(--radius-md); margin-top: 10px; font-size: 13px; line-height: 1.6; }
     .right { background: rgba(6, 78, 59, 0.72); border: 1px solid rgba(16, 185, 129, 0.45); color: #d1fae5; }
     .wrong { background: rgba(127, 29, 29, 0.72); border: 1px solid rgba(239, 68, 68, 0.45); color: #fee2e2; }
-
-    /* Proctor Logs */
-    .log-list {
-      margin-top: 10px; max-height: 170px; overflow-y: auto;
-      font-size: 12px; background: var(--surface-2); padding: 10px 12px;
-      border-radius: var(--radius-md); border: 1px solid var(--border);
-    }
+    .log-list { margin-top: 10px; max-height: 170px; overflow-y: auto; font-size: 12px; background: var(--surface-2); padding: 10px 12px; border-radius: var(--radius-md); border: 1px solid var(--border); }
     .log-item { padding: 5px 0; border-bottom: 1px solid rgba(148,163,184,0.12); color: #fca5a5; }
     .log-item.info { color: #93c5fd; }
-
-    /* Scrollbar */
-    ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 999px; }
-
-    @media (max-width: 900px) {
-      .study-layout { grid-template-columns: 1fr; }
-      .library-sticky { position: static; max-height: none; }
-    }
-    @media (max-width: 640px) {
-      .grid2, .grid3 { grid-template-columns: 1fr; }
-      .app-shell { padding: 12px 10px 32px; }
-      .hero-header { top: 6px; padding: 14px; }
-    }
+    @media (max-width: 900px) { .study-layout { grid-template-columns: 1fr; } .library-sticky { position: static; max-height: none; } }
+    @media (max-width: 640px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -278,7 +156,7 @@ cat << 'EOF' > /sdcard/Download/index.html
         <div class="brand-mark">AI</div>
         <div>
           <h1>Myanmar Edu AI Studio</h1>
-          <div class="sub">Grade 4 – 12 • Glass Workspace • PDF / TXT / Photo Library • Flashcards • Proctor</div>
+          <div class="sub">Grade 4 – 12 • Auto Chapter Split • PDF / TXT / Photo Library • Flashcards • Proctor</div>
         </div>
       </div>
       <div class="status-pills">
@@ -288,8 +166,8 @@ cat << 'EOF' > /sdcard/Download/index.html
       </div>
     </header>
 
-    <nav class="tabs" aria-label="Main Sections">
-      <button class="tab-btn active" data-tab="study" onclick="switchTab('study')">Self-Study &amp; Files</button>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="study" onclick="switchTab('study')">Self-Study &amp; Chapters</button>
       <button class="tab-btn" data-tab="flash" onclick="switchTab('flash')">Flashcards</button>
       <button class="tab-btn" data-tab="qa" onclick="switchTab('qa')">Q &amp; A</button>
       <button class="tab-btn" data-tab="test" onclick="switchTab('test')">Test &amp; Result</button>
@@ -302,7 +180,7 @@ cat << 'EOF' > /sdcard/Download/index.html
           <div class="card">
             <div class="card-head">
               <span class="badge">GRADE 4–12 AUTO SYLLABUS</span>
-              <span class="badge ai">SOURCE-GROUNDED AI</span>
+              <span class="badge ai">AUTO CHAPTER DETECTOR</span>
             </div>
             <div class="grid3">
               <div>
@@ -336,7 +214,7 @@ cat << 'EOF' > /sdcard/Download/index.html
                 </select>
               </div>
               <div>
-                <label for="chapterInput">အခန်း / ခေါင်းစဉ်</label>
+                <label for="chapterInput">လက်ရှိ အခန်း / ခေါင်းစဉ်</label>
                 <input id="chapterInput" type="text" placeholder="ဥပမာ - Chapter 1 / Unit 2" onchange="saveStudyMeta()" />
               </div>
             </div>
@@ -360,8 +238,21 @@ cat << 'EOF' > /sdcard/Download/index.html
             <img id="photoPreviewImg" class="photo-preview" alt="Textbook Photo" />
             <div id="photoStatusNote" class="status-note"></div>
 
+            <div class="chapter-box">
+              <div class="card-head" style="margin-bottom:4px;">
+                <span class="badge ok">AUTO CHAPTERS (အလိုအလျောက် အခန်းခွဲများ)</span>
+                <div class="row" style="margin:0;">
+                  <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="detectChaptersFromCurrentText()">ပြန်ခွဲမည်</button>
+                  <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="restoreFullBookText()">စာအုပ်အပြည့် ပြန်ပြမည်</button>
+                </div>
+              </div>
+              <div id="chapterListBox" class="chapter-list">
+                <span class="file-meta">စာအုပ်ဖိုင်တင်လိုက်တာနဲ့ အခန်းခွဲများ ဒီမှာ ပေါ်လာပါမည်။</span>
+              </div>
+            </div>
+
             <label for="lessonText">သင်ခန်းစာစာသား</label>
-            <textarea id="lessonText" placeholder="PDF/TXT ဖိုင်တင်လိုက်ရင် စာသားတွေ မှတ်တမ်းထဲ သိမ်းပြီး ဒီမှာ ပေါ်လာပါမည်..." onchange="saveStudyMeta()"></textarea>
+            <textarea id="lessonText" placeholder="PDF/TXT ဖိုင်တင်လိုက်ရင် အခန်းခွဲများ ထွက်လာပြီး သက်ဆိုင်ရာအခန်းကို နှိပ်ဖတ်နိုင်ပါမည်..." onchange="saveStudyMeta()"></textarea>
 
             <div class="row">
               <button class="btn btn-green" onclick="saveCurrentAsLibraryFile()">မှတ်တမ်းထဲ သိမ်းမည်</button>
@@ -380,7 +271,7 @@ cat << 'EOF' > /sdcard/Download/index.html
               <button class="btn btn-ghost" onclick="stopSpeaking()">ရပ်မည်</button>
             </div>
             <div id="studyStatus" class="status-note"></div>
-            <div id="aiStudyOutput" class="ai-output">အတန်း/ဘာသာရပ် ရွေးပြီး PDF/TXT သို့မဟုတ် ဓာတ်ပုံထည့်၍ သပ်သပ်ရပ်ရပ် လေ့လာနိုင်ပါပြီ။</div>
+            <div id="aiStudyOutput" class="ai-output">စာအုပ်ဖိုင်ထည့်ပြီး အလိုအလျောက် အခန်းခွဲများထဲမှ အခန်းတစ်ခုကို ရွေးချယ်လေ့လာနိုင်ပါပြီ။</div>
           </div>
         </div>
 
@@ -401,11 +292,9 @@ cat << 'EOF' > /sdcard/Download/index.html
           <span class="badge ai">FLASHCARD DECK</span>
           <span id="flashMeta" class="status-note" style="margin:0;">Card 0 / 0</span>
         </div>
-        <div class="flash-stage">
-          <div id="flashBox" class="flash-box" onclick="flipFlashcard()">
-            <div id="flashSide" class="flash-side">FRONT</div>
-            <div id="flashText" class="flash-text">Flashcard မရှိသေးပါ။</div>
-          </div>
+        <div id="flashBox" class="flash-box" onclick="flipFlashcard()">
+          <div id="flashSide" class="flash-side">FRONT</div>
+          <div id="flashText" class="flash-text">Flashcard မရှိသေးပါ။</div>
         </div>
         <div class="row">
           <button class="btn btn-ghost" onclick="prevFlashcard()">Previous</button>
@@ -421,10 +310,7 @@ cat << 'EOF' > /sdcard/Download/index.html
           <div><label for="fcFront">Front</label><input id="fcFront" type="text" /></div>
           <div><label for="fcBack">Back</label><input id="fcBack" type="text" /></div>
         </div>
-        <div class="row">
-          <button class="btn btn-green" onclick="addManualFlashcard()">Add Flashcard</button>
-          <button class="btn btn-red" onclick="clearFlashcards()">Clear All</button>
-        </div>
+        <div class="row"><button class="btn btn-green" onclick="addManualFlashcard()">Add Flashcard</button><button class="btn btn-red" onclick="clearFlashcards()">Clear All</button></div>
       </div>
     </section>
 
@@ -495,7 +381,7 @@ cat << 'EOF' > /sdcard/Download/index.html
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
-    const STORAGE_KEY = 'mm_edu_ai_g4_g12_ui_v3';
+    const STORAGE_KEY = 'mm_edu_ai_g4_g12_chapters_v4';
     const SYLLABUS_GUIDES = {
       'Grade 4 (စတုတ္ထတန်း)': 'မူလတန်းအဆင့် — အခြေခံ ဝေါဟာရ၊ အဓိပ္ပာယ်ရိုးရှင်းမှုနှင့် နေ့စဉ်ဘဝ ဥပမာများ။',
       'Grade 5 (ပဉ္စမတန်း)': 'မူလတန်းအဆင့် — အဓိက အကြောင်းအရာ ခွဲခြားမှုနှင့် ဖြေရှင်းနည်းများ။',
@@ -509,13 +395,104 @@ cat << 'EOF' > /sdcard/Download/index.html
     };
 
     let attachedPhoto = null, flashIndex = 0, flashFlipped = false, lastAlertAt = 0;
-    const defaultData = { grade: 'Grade 4 (စတုတ္ထတန်း)', subject: 'သိပ္ပံ (Science)', chapter: '', rawText: '', geminiKey: '', passwordHash: '', isLocked: false, proctorEnabled: true, voiceAlertEnabled: true, savedFiles: [], flashcards: [], qa: [], proctorEvents: [] };
+    const defaultData = {
+      grade: 'Grade 4 (စတုတ္ထတန်း)', subject: 'သိပ္ပံ (Science)', chapter: '',
+      fullBookText: '', rawText: '', chapters: [], activeChapterIndex: -1,
+      geminiKey: '', passwordHash: '', isLocked: false, proctorEnabled: true, voiceAlertEnabled: true,
+      savedFiles: [], flashcards: [], qa: [], proctorEvents: []
+    };
     function simpleHash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); }
     function loadData() { try { const r = JSON.parse(localStorage.getItem(STORAGE_KEY)); if (r && typeof r === 'object') return { ...defaultData, ...r }; } catch (_) {} return { ...defaultData }; }
     let appData = loadData();
     function persist() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); return true; }
-      catch (_) { alert('Browser storage ပြည့်သွားပါသည်။ ဖိုင်မှတ်တမ်းအချို့ကို ဖျက်ပြီး ထပ်သိမ်းပါ။'); return false; }
+      catch (_) { alert('Browser storage ပြည့်သွားပါသည်။ ဖိုင်မှတ်တမ်းအချို့ကို ဖျက်ပါ။'); return false; }
+    }
+
+    function splitTextIntoChapters(text) {
+      const clean = (text || '').replace(/\r\n/g, '\n').trim();
+      if (!clean) return [];
+      const headingRegex = /^(?:chapter|unit|lesson|part|section)\s+[\divxlcdm]+.*$|^အခန်း(?:\s*\(?[၀-၉0-9]+\)?)?.*$|^သင်ခန်းစာ(?:\s*\(?[၀-၉0-9]+\)?)?.*$/im;
+      const lines = clean.split('\n');
+      const matches = [];
+      for (let i = 0; i < lines.length; i++) {
+        const l = lines[i].trim();
+        if (l && l.length <= 90 && headingRegex.test(l)) {
+          matches.push({ index: i, title: l });
+        }
+      }
+      const chapters = [];
+      if (matches.length >= 2) {
+        for (let m = 0; m < matches.length; m++) {
+          const start = matches[m].index;
+          const end = m + 1 < matches.length ? matches[m + 1].index : lines.length;
+          const body = lines.slice(start, end).join('\n').trim();
+          if (body) chapters.push({ title: matches[m].title, content: body });
+        }
+        return chapters;
+      }
+      const pageParts = clean.split(/(?=---\s*Page\s+\d+\s*---)/i).map(p => p.trim()).filter(Boolean);
+      if (pageParts.length >= 2) {
+        return pageParts.map((body, i) => {
+          const firstLine = (body.split('\n')[0] || `Page ${i + 1}`).replace(/---/g, '').trim();
+          return { title: firstLine || `Page ${i + 1}`, content: body };
+        });
+      }
+      const chunkSize = 2500;
+      if (clean.length > chunkSize) {
+        for (let i = 0; i < clean.length; i += chunkSize) {
+          const partNo = Math.floor(i / chunkSize) + 1;
+          chapters.push({ title: `အပိုင်း ${partNo}`, content: clean.slice(i, i + chunkSize) });
+        }
+        return chapters;
+      }
+      return [{ title: appData.chapter || 'သင်ခန်းစာ အပြည့်အစုံ', content: clean }];
+    }
+
+    function detectChaptersFromCurrentText() {
+      const src = document.getElementById('lessonText').value.trim() || appData.fullBookText;
+      if (!src) return;
+      if (!appData.fullBookText || src.length > appData.fullBookText.length) appData.fullBookText = src;
+      appData.chapters = splitTextIntoChapters(src);
+      appData.activeChapterIndex = -1;
+      persist();
+      renderChapters();
+      document.getElementById('studyStatus').textContent = `အခန်းခွဲ (${appData.chapters.length}) ခု အလိုအလျောက် ခွဲထုတ်ပြီးပါပြီ။`;
+    }
+
+    function selectChapter(idx) {
+      const ch = (appData.chapters || [])[idx];
+      if (!ch) return;
+      appData.activeChapterIndex = idx;
+      appData.chapter = ch.title;
+      appData.rawText = ch.content;
+      document.getElementById('chapterInput').value = ch.title;
+      document.getElementById('lessonText').value = ch.content;
+      persist();
+      renderChapters();
+      document.getElementById('studyStatus').textContent = `"${ch.title}" ကို ရွေးချယ်ထားပါသည်။`;
+    }
+
+    function restoreFullBookText() {
+      if (!appData.fullBookText) return;
+      appData.activeChapterIndex = -1;
+      appData.rawText = appData.fullBookText;
+      document.getElementById('lessonText').value = appData.fullBookText;
+      persist();
+      renderChapters();
+      document.getElementById('studyStatus').textContent = 'စာအုပ်စာသား အပြည့်အစုံ ပြန်ပြထားပါသည်။';
+    }
+
+    function renderChapters() {
+      const box = document.getElementById('chapterListBox');
+      const list = appData.chapters || [];
+      if (!list.length) {
+        box.innerHTML = '<span class="file-meta">စာအုပ်ဖိုင်တင်လိုက်တာနဲ့ အခန်းခွဲများ ဒီမှာ ပေါ်လာပါမည်။</span>';
+        return;
+      }
+      box.innerHTML = list.map((ch, i) => `
+        <button class="chap-btn ${appData.activeChapterIndex === i ? 'active' : ''}" onclick="selectChapter(${i})">${i + 1}. ${ch.title}</button>
+      `).join('');
     }
 
     function updateSyllabusHint() {
@@ -539,30 +516,34 @@ cat << 'EOF' > /sdcard/Download/index.html
     }
 
     function addFileToLibrary(name, type, content, pagesInfo = '') {
+      const chapters = splitTextIntoChapters(content);
       const entry = {
         id: 'f_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         name, type, grade: appData.grade, subject: appData.subject,
-        chapter: appData.chapter || name.replace(/\.(pdf|txt|md)$/i, ''),
-        pagesInfo, savedAt: new Date().toLocaleString(), content: content.slice(0, 120000)
+        chapter: chapters[0]?.title || name.replace(/\.(pdf|txt|md)$/i, ''),
+        pagesInfo, savedAt: new Date().toLocaleString(),
+        content: content.slice(0, 120000), chapters
       };
       appData.savedFiles = [entry, ...(appData.savedFiles || [])].slice(0, 30);
       if (persist()) renderSavedFiles();
     }
     function saveCurrentAsLibraryFile() {
       saveStudyMeta();
-      const txt = appData.rawText.trim();
+      const txt = (appData.fullBookText || appData.rawText).trim();
       if (!txt) return alert('သိမ်းဆည်းရန် စာသား အရင်ထည့်ပါ။');
-      const title = appData.chapter || `${appData.grade.split(' ')[0]}_${appData.subject.split(' ')[0]}_Note`;
+      const title = appData.chapter || `${appData.grade.split(' ')[0]}_${appData.subject.split(' ')[0]}_Book`;
       addFileToLibrary(title, 'NOTE', txt);
-      document.getElementById('studyStatus').textContent = `"${title}" ကို မှတ်တမ်းထဲ သိမ်းပြီးပါပြီ။`;
+      document.getElementById('studyStatus').textContent = `"${title}" ကို အခန်းခွဲများနှင့်တကွ မှတ်တမ်းထဲ သိမ်းပြီးပါပြီ။`;
     }
     function loadSavedFile(id) {
       const f = (appData.savedFiles || []).find(x => x.id === id);
       if (!f) return;
       appData.grade = f.grade || appData.grade; appData.subject = f.subject || appData.subject;
-      appData.chapter = f.chapter || f.name; appData.rawText = f.content || '';
+      appData.fullBookText = f.content || ''; appData.rawText = f.content || '';
+      appData.chapters = f.chapters && f.chapters.length ? f.chapters : splitTextIntoChapters(f.content || '');
+      appData.activeChapterIndex = -1;
       persist(); renderAll();
-      document.getElementById('studyStatus').textContent = `"${f.name}" ကို ပြန်ဖွင့်ထားပါပြီ။`;
+      document.getElementById('studyStatus').textContent = `"${f.name}" (${appData.chapters.length} အခန်းခွဲ) ပြန်ဖွင့်ထားပါပြီ။`;
     }
     function deleteSavedFile(id) { appData.savedFiles = (appData.savedFiles || []).filter(x => x.id !== id); persist(); renderSavedFiles(); }
     function clearAllSavedFiles() { appData.savedFiles = []; persist(); renderSavedFiles(); }
@@ -574,7 +555,7 @@ cat << 'EOF' > /sdcard/Download/index.html
       box.innerHTML = files.map(f => `
         <div class="file-item">
           <div class="file-title">${f.name} <span class="badge">${f.type}</span></div>
-          <div class="file-meta">${f.grade} • ${f.subject}<br/>${f.pagesInfo || `${f.content.length} chars`} • ${f.savedAt}</div>
+          <div class="file-meta">${f.grade} • ${f.subject} • ${(f.chapters?.length || 1)} chapters<br/>${f.pagesInfo || `${f.content.length} chars`} • ${f.savedAt}</div>
           <div class="row" style="margin-top:8px;">
             <button class="btn btn-blue" style="padding:6px 11px; font-size:12px;" onclick="loadSavedFile('${f.id}')">Load</button>
             <button class="btn btn-red" style="padding:6px 11px; font-size:12px;" onclick="deleteSavedFile('${f.id}')">Delete</button>
@@ -587,7 +568,7 @@ cat << 'EOF' > /sdcard/Download/index.html
       const file = e.target.files[0], note = document.getElementById('pdfStatusNote');
       if (!file) return;
       if (!window.pdfjsLib) { note.textContent = 'PDF reader library မတက်သေးပါ။'; return; }
-      note.textContent = `"${file.name}" ကို ဖတ်နေပါသည်...`;
+      note.textContent = `"${file.name}" ကို ဖတ်ပြီး အခန်းခွဲနေပါသည်...`;
       try {
         const buf = await file.arrayBuffer(), pdf = await pdfjsLib.getDocument({ data: buf }).promise;
         const maxPages = Math.min(pdf.numPages, 40), pagesText = [];
@@ -598,21 +579,34 @@ cat << 'EOF' > /sdcard/Download/index.html
         }
         const extracted = pagesText.join('\n\n');
         if (!extracted.trim()) { note.textContent = `"${file.name}" (${pdf.numPages} pages) တွင် စာသားတိုက်ရိုက်မပါပါ (Image PDF ဖြစ်နိုင်သည်)။`; return; }
-        document.getElementById('chapterInput').value = file.name.replace(/\.pdf$/i, '');
+        appData.fullBookText = extracted;
+        appData.chapters = splitTextIntoChapters(extracted);
+        appData.activeChapterIndex = -1;
+        appData.chapter = appData.chapters[0]?.title || file.name.replace(/\.pdf$/i, '');
+        appData.rawText = extracted;
+        document.getElementById('chapterInput').value = appData.chapter;
         document.getElementById('lessonText').value = extracted;
-        saveStudyMeta();
+        persist();
         addFileToLibrary(file.name, 'PDF', extracted, `${maxPages}/${pdf.numPages} pages`);
-        note.textContent = `"${file.name}" ကို မှတ်တမ်းထဲ သိမ်းပြီးပါပြီ (${maxPages}/${pdf.numPages} pages)။`;
+        renderChapters();
+        note.textContent = `"${file.name}" မှ အခန်းခွဲ ${appData.chapters.length} ခု ထွက်လာပါပြီ (${maxPages}/${pdf.numPages} pages)။`;
       } catch (err) { note.textContent = `PDF ဖတ်ရာတွင် အမှားအယွင်း: ${err.message}`; }
     }
     function handleFileUpload(e) {
       const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
       r.onload = () => {
-        document.getElementById('chapterInput').value = f.name.replace(/\.(txt|md)$/i, '');
-        document.getElementById('lessonText').value = r.result; saveStudyMeta();
+        appData.fullBookText = r.result;
+        appData.chapters = splitTextIntoChapters(r.result);
+        appData.activeChapterIndex = -1;
+        appData.chapter = appData.chapters[0]?.title || f.name.replace(/\.(txt|md)$/i, '');
+        appData.rawText = r.result;
+        document.getElementById('chapterInput').value = appData.chapter;
+        document.getElementById('lessonText').value = r.result;
+        persist();
         addFileToLibrary(f.name, 'TXT', r.result, `${r.result.length} chars`);
-        document.getElementById('studyStatus').textContent = `"${f.name}" ကို မှတ်တမ်းထဲ သိမ်းပြီးပါပြီ။`;
+        renderChapters();
+        document.getElementById('studyStatus').textContent = `"${f.name}" မှ အခန်းခွဲ ${appData.chapters.length} ခု ခွဲထုတ်ပြီးပါပြီ။`;
       };
       r.readAsText(f);
     }
@@ -718,7 +712,7 @@ cat << 'EOF' > /sdcard/Download/index.html
       document.getElementById('chapterInput').value = appData.chapter || ''; document.getElementById('lessonText').value = appData.rawText || '';
       document.getElementById('geminiKey').value = appData.geminiKey || ''; document.getElementById('proctorEnabledSelect').value = String(appData.proctorEnabled);
       document.getElementById('voiceAlertEnabledSelect').value = String(appData.voiceAlertEnabled);
-      updateSyllabusHint(); renderSavedFiles(); renderFlashcard(); renderQA(); renderTest(); renderProctorLogs(); updateLock();
+      updateSyllabusHint(); renderChapters(); renderSavedFiles(); renderFlashcard(); renderQA(); renderTest(); renderProctorLogs(); updateLock();
       if (appData.passwordHash && appData.isLocked) switchTab('test');
     }
     renderAll();
